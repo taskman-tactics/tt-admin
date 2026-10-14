@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Filament\Resources\Territories\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+
+class TerritoriesTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->defaultSort('name')
+            ->columns([
+                TextColumn::make('name')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('slug')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(),
+                TextColumn::make('region.name')
+                    ->label('Region')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('current_hitpoints')
+                    ->numeric(0)
+                    ->sortable(),
+                TextColumn::make('capturedBy.name')
+                    ->label('Holder')
+                    ->placeholder('Unheld')
+                    ->searchable(),
+                TextColumn::make('captured_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(),
+            ])
+            ->filters([
+                SelectFilter::make('region_id')
+                    ->relationship('region', 'name')
+                    ->searchable()
+                    ->preload(),
+            ])
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+}
