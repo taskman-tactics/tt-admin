@@ -16,8 +16,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class TerritoryResource extends Resource
-{
+class TerritoryResource extends Resource {
     protected static ?string $model = Territory::class;
 
     protected static string|UnitEnum|null $navigationGroup = 'Content';
@@ -28,30 +27,25 @@ class TerritoryResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public static function form(Schema $schema): Schema
-    {
+    public static function form(Schema $schema): Schema {
         return TerritoryForm::configure($schema);
     }
 
-    public static function table(Table $table): Table
-    {
+    public static function table(Table $table): Table {
         return TerritoriesTable::configure($table);
     }
 
-    public static function getGloballySearchableAttributes(): array
-    {
+    public static function getGloballySearchableAttributes(): array {
         return ['name', 'slug'];
     }
 
-    public static function getRelations(): array
-    {
+    public static function getRelations(): array {
         return [
             ActivitiesRelationManager::class,
         ];
     }
 
-    public static function getPages(): array
-    {
+    public static function getPages(): array {
         return [
             'index' => ListTerritories::route('/'),
             'create' => CreateTerritory::route('/create'),

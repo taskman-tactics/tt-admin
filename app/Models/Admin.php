@@ -2,22 +2,18 @@
 
 namespace App\Models;
 
-use Database\Factories\AdminFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
-class Admin extends Authenticatable implements FilamentUser
-{
+class Admin extends Authenticatable implements FilamentUser {
     /**
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
+    protected function casts(): array {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
@@ -25,8 +21,7 @@ class Admin extends Authenticatable implements FilamentUser
         ];
     }
 
-    public function initials(): string
-    {
+    public function initials(): string {
         $initials = Str::initials($this->name, true);
 
         return Str::length($initials) > 1
@@ -34,8 +29,7 @@ class Admin extends Authenticatable implements FilamentUser
             : $initials;
     }
 
-    public function canAccessPanel(Panel $panel): bool
-    {
+    public function canAccessPanel(Panel $panel): bool {
         return true;
     }
 }

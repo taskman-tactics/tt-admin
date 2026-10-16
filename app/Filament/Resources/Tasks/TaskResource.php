@@ -15,8 +15,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class TaskResource extends Resource
-{
+class TaskResource extends Resource {
     protected static ?string $model = Task::class;
 
     protected static string|UnitEnum|null $navigationGroup = 'Content';
@@ -27,28 +26,23 @@ class TaskResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public static function form(Schema $schema): Schema
-    {
+    public static function form(Schema $schema): Schema {
         return TaskForm::configure($schema);
     }
 
-    public static function table(Table $table): Table
-    {
+    public static function table(Table $table): Table {
         return TasksTable::configure($table);
     }
 
-    public static function getGloballySearchableAttributes(): array
-    {
+    public static function getGloballySearchableAttributes(): array {
         return ['name'];
     }
 
-    public static function getRelations(): array
-    {
+    public static function getRelations(): array {
         return [];
     }
 
-    public static function getPages(): array
-    {
+    public static function getPages(): array {
         return [
             'index' => ListTasks::route('/'),
             'create' => CreateTask::route('/create'),

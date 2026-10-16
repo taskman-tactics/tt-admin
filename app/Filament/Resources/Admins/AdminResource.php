@@ -2,21 +2,16 @@
 
 namespace App\Filament\Resources\Admins;
 
-use App\Filament\Resources\Admins\Pages\CreateAdmin;
-use App\Filament\Resources\Admins\Pages\EditAdmin;
 use App\Filament\Resources\Admins\Pages\ListAdmins;
-use App\Filament\Resources\Admins\Schemas\AdminForm;
 use App\Filament\Resources\Admins\Tables\AdminsTable;
 use App\Models\Admin;
 use BackedEnum;
 use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class AdminResource extends Resource
-{
+class AdminResource extends Resource {
     protected static ?string $model = Admin::class;
 
     protected static string|UnitEnum|null $navigationGroup = 'Discord';
@@ -27,18 +22,15 @@ class AdminResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public static function table(Table $table): Table
-    {
+    public static function table(Table $table): Table {
         return AdminsTable::configure($table);
     }
 
-    public static function getGloballySearchableAttributes(): array
-    {
+    public static function getGloballySearchableAttributes(): array {
         return ['name', 'email'];
     }
 
-    public static function getPages(): array
-    {
+    public static function getPages(): array {
         return [
             'index' => ListAdmins::route('/'),
         ];

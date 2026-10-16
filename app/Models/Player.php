@@ -6,13 +6,11 @@ use App\Enums\PlayerType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Player extends Model
-{
+class Player extends Model {
     /**
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
+    protected function casts(): array {
         return [
             'type' => PlayerType::class,
         ];
@@ -21,8 +19,7 @@ class Player extends Model
     /**
      * @return BelongsTo<Team, $this>
      */
-    public function team(): BelongsTo
-    {
+    public function team(): BelongsTo {
         return $this->belongsTo(Team::class);
     }
 }

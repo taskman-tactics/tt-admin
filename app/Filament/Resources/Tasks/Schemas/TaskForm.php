@@ -10,10 +10,8 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Validation\Rules\Unique;
 
-class TaskForm
-{
-    public static function configure(Schema $schema, bool $includeActivity = true): Schema
-    {
+class TaskForm {
+    public static function configure(Schema $schema, bool $includeActivity = true): Schema {
         return $schema
             ->columns(1)
             ->components([

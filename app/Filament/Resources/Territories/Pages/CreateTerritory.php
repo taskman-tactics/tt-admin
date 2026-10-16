@@ -6,16 +6,14 @@ use App\Filament\Resources\Territories\Schemas\TerritoryForm;
 use App\Filament\Resources\Territories\TerritoryResource;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateTerritory extends CreateRecord
-{
+class CreateTerritory extends CreateRecord {
     protected static string $resource = TerritoryResource::class;
 
     /**
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
-    protected function mutateFormDataBeforeCreate(array $data): array
-    {
+    protected function mutateFormDataBeforeCreate(array $data): array {
         return TerritoryForm::mutateCreateData($data);
     }
 }

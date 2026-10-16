@@ -9,10 +9,8 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Validation\Rules\Unique;
 
-class ActivityForm
-{
-    public static function configure(Schema $schema, bool $includeTerritory = true): Schema
-    {
+class ActivityForm {
+    public static function configure(Schema $schema, bool $includeTerritory = true): Schema {
         return $schema
             ->columns(1)
             ->components([

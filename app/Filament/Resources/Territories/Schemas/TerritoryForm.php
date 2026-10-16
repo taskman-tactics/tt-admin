@@ -12,10 +12,8 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 
-class TerritoryForm
-{
-    public static function configure(Schema $schema, bool $includeRegion = true): Schema
-    {
+class TerritoryForm {
+    public static function configure(Schema $schema, bool $includeRegion = true): Schema {
         return $schema
             ->columns(1)
             ->components([
@@ -116,8 +114,7 @@ class TerritoryForm
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
-    public static function mutateCreateData(array $data): array
-    {
+    public static function mutateCreateData(array $data): array {
         if (blank($data['slug'] ?? null)) {
             $data['slug'] = Str::slug((string) ($data['name'] ?? ''));
         }
@@ -127,8 +124,7 @@ class TerritoryForm
         return $data;
     }
 
-    private static function slugForCreate(?string $state, Get $get, string $operation): ?string
-    {
+    private static function slugForCreate(?string $state, Get $get, string $operation): ?string {
         if ($operation !== 'create' || filled($state)) {
             return $state;
         }

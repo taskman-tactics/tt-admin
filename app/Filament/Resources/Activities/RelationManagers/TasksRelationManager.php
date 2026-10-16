@@ -11,19 +11,16 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
-class TasksRelationManager extends RelationManager
-{
+class TasksRelationManager extends RelationManager {
     protected static string $relationship = 'tasks';
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public function form(Schema $schema): Schema
-    {
+    public function form(Schema $schema): Schema {
         return TaskForm::configure($schema, includeActivity: false);
     }
 
-    public function table(Table $table): Table
-    {
+    public function table(Table $table): Table {
         return $table
             ->defaultSort('name')
             ->columns([

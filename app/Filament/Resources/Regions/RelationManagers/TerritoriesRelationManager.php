@@ -11,19 +11,16 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
-class TerritoriesRelationManager extends RelationManager
-{
+class TerritoriesRelationManager extends RelationManager {
     protected static string $relationship = 'territories';
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public function form(Schema $schema): Schema
-    {
+    public function form(Schema $schema): Schema {
         return TerritoryForm::configure($schema, includeRegion: false);
     }
 
-    public function table(Table $table): Table
-    {
+    public function table(Table $table): Table {
         return $table
             ->defaultSort('name')
             ->columns([

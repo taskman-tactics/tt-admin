@@ -5,13 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
-class Territory extends Model
-{
-    protected static function booted(): void
-    {
+class Territory extends Model {
+    protected static function booted(): void {
         static::creating(function (Territory $territory): void {
             if (blank($territory->slug) && filled($territory->name)) {
                 $territory->slug = Str::slug($territory->name);
@@ -26,8 +23,7 @@ class Territory extends Model
     /**
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
+    protected function casts(): array {
         return [
             'captured_at' => 'datetime',
         ];
@@ -36,24 +32,21 @@ class Territory extends Model
     /**
      * @return BelongsTo<Region, $this>
      */
-    public function region(): BelongsTo
-    {
+    public function region(): BelongsTo {
         return $this->belongsTo(Region::class);
     }
 
     /**
      * @return BelongsTo<Team, $this>
      */
-    public function capturedBy(): BelongsTo
-    {
+    public function capturedBy(): BelongsTo {
         return $this->belongsTo(Team::class, 'captured_by_team_id');
     }
 
     /**
      * @return HasMany<Activity, $this>
      */
-    public function activities(): HasMany
-    {
+    public function activities(): HasMany {
         return $this->hasMany(Activity::class);
     }
 }
