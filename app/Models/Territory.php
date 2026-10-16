@@ -2,42 +2,14 @@
 
 namespace App\Models;
 
-use Database\Factories\TerritoryFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
-/**
- * @property int $id
- * @property int $region_id
- * @property string $name
- * @property string $slug
- * @property int $base_hitpoints
- * @property int $max_hitpoints
- * @property int $current_hitpoints
- * @property int|null $captured_by_team_id
- * @property Carbon|null $captured_at
- */
-#[Fillable([
-    'region_id',
-    'name',
-    'slug',
-    'base_hitpoints',
-    'max_hitpoints',
-    'current_hitpoints',
-    'captured_by_team_id',
-    'captured_at',
-])]
 class Territory extends Model
 {
-    /** @use HasFactory<TerritoryFactory> */
-    use HasFactory;
-
     protected static function booted(): void
     {
         static::creating(function (Territory $territory): void {
@@ -57,9 +29,6 @@ class Territory extends Model
     protected function casts(): array
     {
         return [
-            'base_hitpoints' => 'integer',
-            'max_hitpoints' => 'integer',
-            'current_hitpoints' => 'integer',
             'captured_at' => 'datetime',
         ];
     }
@@ -86,13 +55,5 @@ class Territory extends Model
     public function activities(): HasMany
     {
         return $this->hasMany(Activity::class);
-    }
-
-    /**
-     * @return MorphMany<Event, $this>
-     */
-    public function events(): MorphMany
-    {
-        return $this->morphMany(Event::class, 'target');
     }
 }

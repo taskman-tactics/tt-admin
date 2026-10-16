@@ -29,15 +29,6 @@ class TeamsTable
                     ->counts('players')
                     ->label('Players')
                     ->sortable(),
-            ])
-            ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

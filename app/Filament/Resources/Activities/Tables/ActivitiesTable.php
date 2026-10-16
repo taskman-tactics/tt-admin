@@ -34,15 +34,6 @@ class ActivitiesTable
                     ->relationship('territory', 'name')
                     ->searchable()
                     ->preload(),
-            ])
-            ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

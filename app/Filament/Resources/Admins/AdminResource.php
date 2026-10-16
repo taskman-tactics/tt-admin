@@ -19,18 +19,13 @@ class AdminResource extends Resource
 {
     protected static ?string $model = Admin::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'People';
+    protected static string|UnitEnum|null $navigationGroup = 'Discord';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'name';
-
-    public static function form(Schema $schema): Schema
-    {
-        return AdminForm::configure($schema);
-    }
 
     public static function table(Table $table): Table
     {
@@ -42,17 +37,10 @@ class AdminResource extends Resource
         return ['name', 'email'];
     }
 
-    public static function getRelations(): array
-    {
-        return [];
-    }
-
     public static function getPages(): array
     {
         return [
             'index' => ListAdmins::route('/'),
-            'create' => CreateAdmin::route('/create'),
-            'edit' => EditAdmin::route('/{record}/edit'),
         ];
     }
 }

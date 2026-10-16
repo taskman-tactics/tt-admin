@@ -52,39 +52,35 @@ class TerritoryForm
                             ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')
                             ->unique(table: Territory::class, column: 'slug', ignoreRecord: true)
                             ->helperText('Lowercase kebab-case. Stable when the name changes.')
-                            ->mutateStateForValidationUsing(function (?string $state, Get $get, string $operation): ?string {
-                                return self::slugForCreate($state, $get, $operation);
-                            })
-                            ->dehydrateStateUsing(function (?string $state, Get $get, string $operation): ?string {
-                                return self::slugForCreate($state, $get, $operation);
-                            }),
+                            ->mutateStateForValidationUsing(self::slugForCreate(...))
+                            ->dehydrateStateUsing(self::slugForCreate(...)),
                     ]),
                 Section::make('Hitpoints')
                     ->columnSpanFull()
                     ->columns(3)
                     ->schema([
                         TextInput::make('base_hitpoints')
-                            ->label('Base hitpoints')
+                            ->label('Base')
                             ->integer()
                             ->minValue(0)
                             ->required()
                             ->rules([
                                 'integer',
-                                'min:0',
+                                'min:1',
                                 fn (Get $get): string => 'lte:'.(int) $get('max_hitpoints'),
                             ]),
                         TextInput::make('max_hitpoints')
-                            ->label('Max hitpoints')
+                            ->label('Max')
                             ->integer()
                             ->minValue(0)
                             ->required()
                             ->rules([
                                 'integer',
-                                'min:0',
+                                'min:1',
                                 fn (Get $get): string => 'gte:'.(int) $get('base_hitpoints'),
                             ]),
                         TextInput::make('current_hitpoints')
-                            ->label('Current hitpoints')
+                            ->label('Current')
                             ->integer()
                             ->minValue(0)
                             ->hiddenOn('create')

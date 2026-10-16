@@ -17,11 +17,6 @@ class PlayersRelationManager extends RelationManager
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public function form(Schema $schema): Schema
-    {
-        return PlayerForm::configure($schema, includeTeam: false);
-    }
-
     public function table(Table $table): Table
     {
         return $table
@@ -35,18 +30,6 @@ class PlayersRelationManager extends RelationManager
                 TextColumn::make('discord_id')
                     ->searchable()
                     ->toggleable(),
-            ])
-            ->headerActions([
-                CreateAction::make()
-                    ->mutateFormDataUsing(function (array $data): array {
-                        $data['team_id'] = $this->getOwnerRecord()->getKey();
-
-                        return $data;
-                    }),
-            ])
-            ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
             ]);
     }
 }

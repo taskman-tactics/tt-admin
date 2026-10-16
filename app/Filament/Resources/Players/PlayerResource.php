@@ -20,18 +20,13 @@ class PlayerResource extends Resource
 {
     protected static ?string $model = Player::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'People';
+    protected static string|UnitEnum|null $navigationGroup = 'Discord';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUser;
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $recordTitleAttribute = 'name';
-
-    public static function form(Schema $schema): Schema
-    {
-        return PlayerForm::configure($schema);
-    }
 
     public static function table(Table $table): Table
     {
@@ -40,22 +35,13 @@ class PlayerResource extends Resource
 
     public static function getGloballySearchableAttributes(): array
     {
-        return ['name', 'discord_id'];
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            EventsRelationManager::class,
-        ];
+        return ['name'];
     }
 
     public static function getPages(): array
     {
         return [
             'index' => ListPlayers::route('/'),
-            'create' => CreatePlayer::route('/create'),
-            'edit' => EditPlayer::route('/{record}/edit'),
         ];
     }
 }

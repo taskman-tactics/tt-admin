@@ -6,7 +6,6 @@ use App\Filament\Resources\Territories\Pages\CreateTerritory;
 use App\Filament\Resources\Territories\Pages\EditTerritory;
 use App\Filament\Resources\Territories\Pages\ListTerritories;
 use App\Filament\Resources\Territories\RelationManagers\ActivitiesRelationManager;
-use App\Filament\Resources\Territories\RelationManagers\EventsRelationManager;
 use App\Filament\Resources\Territories\Schemas\TerritoryForm;
 use App\Filament\Resources\Territories\Tables\TerritoriesTable;
 use App\Models\Territory;
@@ -21,11 +20,11 @@ class TerritoryResource extends Resource
 {
     protected static ?string $model = Territory::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Board';
+    protected static string|UnitEnum|null $navigationGroup = 'Content';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMap;
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 12;
 
     protected static ?string $recordTitleAttribute = 'name';
 
@@ -48,7 +47,6 @@ class TerritoryResource extends Resource
     {
         return [
             ActivitiesRelationManager::class,
-            EventsRelationManager::class,
         ];
     }
 

@@ -37,7 +37,7 @@ class ActivitiesRelationManager extends RelationManager
             ])
             ->headerActions([
                 CreateAction::make()
-                    ->mutateFormDataUsing(function (array $data): array {
+                    ->mutateDataUsing(function (array $data): array {
                         $data['territory_id'] = $this->getOwnerRecord()->getKey();
 
                         return $data;

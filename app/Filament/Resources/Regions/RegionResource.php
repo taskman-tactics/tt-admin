@@ -20,11 +20,11 @@ class RegionResource extends Resource
 {
     protected static ?string $model = Region::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Board';
+    protected static string|UnitEnum|null $navigationGroup = 'Content';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAlt;
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 11;
 
     protected static ?string $recordTitleAttribute = 'name';
 

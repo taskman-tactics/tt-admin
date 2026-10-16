@@ -38,15 +38,6 @@ class PlayersTable
                     ->relationship('team', 'name')
                     ->searchable()
                     ->preload(),
-            ])
-            ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

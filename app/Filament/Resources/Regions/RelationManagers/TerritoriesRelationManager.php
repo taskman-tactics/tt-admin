@@ -42,7 +42,7 @@ class TerritoriesRelationManager extends RelationManager
             ])
             ->headerActions([
                 CreateAction::make()
-                    ->mutateFormDataUsing(function (array $data): array {
+                    ->mutateDataUsing(function (array $data): array {
                         $data = TerritoryForm::mutateCreateData($data);
                         $data['region_id'] = $this->getOwnerRecord()->getKey();
 

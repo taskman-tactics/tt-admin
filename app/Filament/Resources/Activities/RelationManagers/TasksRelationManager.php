@@ -39,7 +39,7 @@ class TasksRelationManager extends RelationManager
             ])
             ->headerActions([
                 CreateAction::make()
-                    ->mutateFormDataUsing(function (array $data): array {
+                    ->mutateDataUsing(function (array $data): array {
                         $data['activity_id'] = $this->getOwnerRecord()->getKey();
 
                         return $data;

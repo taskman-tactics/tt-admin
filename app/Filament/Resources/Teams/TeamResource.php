@@ -21,18 +21,13 @@ class TeamResource extends Resource
 {
     protected static ?string $model = Team::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'People';
+    protected static string|UnitEnum|null $navigationGroup = 'Discord';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'name';
-
-    public static function form(Schema $schema): Schema
-    {
-        return TeamForm::configure($schema);
-    }
 
     public static function table(Table $table): Table
     {
@@ -41,14 +36,13 @@ class TeamResource extends Resource
 
     public static function getGloballySearchableAttributes(): array
     {
-        return ['name', 'discord_role_id'];
+        return ['name'];
     }
 
     public static function getRelations(): array
     {
         return [
             PlayersRelationManager::class,
-            EventsRelationManager::class,
         ];
     }
 
@@ -56,8 +50,6 @@ class TeamResource extends Resource
     {
         return [
             'index' => ListTeams::route('/'),
-            'create' => CreateTeam::route('/create'),
-            'edit' => EditTeam::route('/{record}/edit'),
         ];
     }
 }
