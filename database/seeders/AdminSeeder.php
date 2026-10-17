@@ -14,6 +14,7 @@ class AdminSeeder extends Seeder {
             ['email' => 'admin@taskman-tactics.win'],
             [
                 'name' => 'Admin',
+                'discord_user_id' => '987654321098765432',
                 'password' => 'password123',
                 'email_verified_at' => now(),
             ],

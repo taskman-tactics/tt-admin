@@ -27,7 +27,7 @@ class AdminResource extends Resource {
     }
 
     public static function getGloballySearchableAttributes(): array {
-        return ['name', 'email'];
+        return ['name', 'email', 'discord_user_id'];
     }
 
     public static function getPages(): array {

@@ -16,6 +16,9 @@ class AdminsTable {
                 TextColumn::make('email')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('discord_user_id')
+                    ->searchable()
+                    ->toggleable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
