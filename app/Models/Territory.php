@@ -2,12 +2,17 @@
 
 namespace App\Models;
 
+use Database\Factories\TerritoryFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class Territory extends Model {
+    /** @use HasFactory<TerritoryFactory> */
+    use HasFactory;
+
     protected static function booted(): void {
         static::creating(function (Territory $territory): void {
             if (blank($territory->slug) && filled($territory->name)) {

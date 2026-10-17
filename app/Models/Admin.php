@@ -2,14 +2,19 @@
 
 namespace App\Models;
 
+use Database\Factories\AdminFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
 class Admin extends Authenticatable implements FilamentUser {
+    /** @use HasFactory<AdminFactory> */
+    use HasFactory;
+
     /**
      * @return array<string, string>
      */
