@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Models\Admin;
+use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -36,6 +38,14 @@ class AdminPanelProvider extends PanelProvider {
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
+            ])
+            ->plugins([
+                FilamentDeveloperLoginsPlugin::make()
+                    ->enabled(fn (): bool => app()->environment('local'))
+                    ->modelClass(Admin::class)
+                    ->users([
+                        'Admin' => 'admin@taskman-tactics.win',
+                    ]),
             ])
             ->middleware([
                 EncryptCookies::class,
