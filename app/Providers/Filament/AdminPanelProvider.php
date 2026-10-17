@@ -20,6 +20,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use ShuvroRoy\FilamentSpatieLaravelHealth\FilamentSpatieLaravelHealthPlugin;
 
 class AdminPanelProvider extends PanelProvider {
     public function panel(Panel $panel): Panel {
@@ -48,8 +49,12 @@ class AdminPanelProvider extends PanelProvider {
                     ->users([
                         'Admin' => 'admin@taskman-tactics.win',
                     ]),
-                FilamentLogViewerPlugin::make()
+                FilamentSpatieLaravelHealthPlugin::make()
+                    ->navigationGroup('System')
                     ->navigationSort(40),
+                FilamentLogViewerPlugin::make()
+                    ->navigationGroup('System')
+                    ->navigationSort(41),
             ])
             ->middleware([
                 EncryptCookies::class,

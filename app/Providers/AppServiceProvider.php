@@ -8,6 +8,13 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Spatie\Health\Checks\Checks\DatabaseCheck;
+use Spatie\Health\Checks\Checks\DebugModeCheck;
+use Spatie\Health\Checks\Checks\EnvironmentCheck;
+use Spatie\Health\Checks\Checks\OptimizedAppCheck;
+use Spatie\Health\Checks\Checks\PingCheck;
+use Spatie\Health\Checks\Checks\ScheduleCheck;
+use Spatie\Health\Facades\Health;
 
 class AppServiceProvider extends ServiceProvider {
     /**
@@ -21,6 +28,15 @@ class AppServiceProvider extends ServiceProvider {
      * Bootstrap any application services.
      */
     public function boot(): void {
+        Health::checks([
+            DebugModeCheck::new(),
+            EnvironmentCheck::new(),
+            OptimizedAppCheck::new(),
+            DatabaseCheck::new(),
+            ScheduleCheck::new(),
+            PingCheck::new()->url(config('app.url')),
+        ]);
+
         $this->configureDefaults();
     }
 
