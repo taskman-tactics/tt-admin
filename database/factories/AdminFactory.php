@@ -13,9 +13,12 @@ class AdminFactory extends Factory {
      * @return array<string, mixed>
      */
     public function definition(): array {
+        $name = fake()->name();
+
         return [
-            'name' => fake()->name(),
+            'name' => $name,
             'email' => fake()->unique()->safeEmail(),
+            'avatar_url' => 'https://ui-avatars.com/api/?name='.urlencode($name).'&background=random',
             'discord_user_id' => (string) fake()->unique()->numerify('##################'),
             'email_verified_at' => now(),
             'password' => 'password',

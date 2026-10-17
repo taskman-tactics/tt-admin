@@ -3,10 +3,15 @@
 namespace App\Models;
 
 use App\Enums\PlayerType;
+use Database\Factories\PlayerFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Player extends Model {
+    /** @use HasFactory<PlayerFactory> */
+    use HasFactory;
+
     /**
      * @return array<string, string>
      */

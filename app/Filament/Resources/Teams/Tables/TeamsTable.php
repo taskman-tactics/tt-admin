@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Teams\Tables;
 
+use Filament\Tables\Columns\ColorColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -10,6 +11,7 @@ class TeamsTable {
         return $table
             ->defaultSort('name')
             ->columns([
+                ColorColumn::make('color'),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),

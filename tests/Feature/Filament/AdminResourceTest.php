@@ -18,7 +18,15 @@ it('lists admins', function () {
     livewire(ListAdmins::class)
         ->assertOk()
         ->assertCanSeeTableRecords($admins)
+        ->assertTableColumnExists('avatar_url')
         ->assertTableColumnExists('discord_user_id');
+});
+
+it('creates admins with an online avatar url', function () {
+    $admin = Admin::factory()->create();
+
+    expect($admin->avatar_url)
+        ->toStartWith('https://ui-avatars.com/api/?name=');
 });
 
 it('searches admins by discord user id', function () {

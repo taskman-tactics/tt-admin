@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Admins\Tables;
 
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -10,6 +11,10 @@ class AdminsTable {
         return $table
             ->defaultSort('name')
             ->columns([
+                ImageColumn::make('avatar_url')
+                    ->label('Avatar')
+                    ->circular()
+                    ->imageHeight(40),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),

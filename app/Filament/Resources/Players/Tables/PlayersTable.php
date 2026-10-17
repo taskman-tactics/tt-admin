@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Players\Tables;
 
 use App\Enums\PlayerType;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -12,6 +13,10 @@ class PlayersTable {
         return $table
             ->defaultSort('name')
             ->columns([
+                ImageColumn::make('avatar_url')
+                    ->label('Avatar')
+                    ->circular()
+                    ->imageHeight(40),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
