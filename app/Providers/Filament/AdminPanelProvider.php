@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Models\Admin;
+use Boquizo\FilamentLogViewer\FilamentLogViewerPlugin;
 use DutchCodingCompany\FilamentDeveloperLogins\FilamentDeveloperLoginsPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -26,6 +27,7 @@ class AdminPanelProvider extends PanelProvider {
             ->default()
             ->id('admin')
             ->path('')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->colors([
                 'primary' => Color::Amber,
@@ -46,6 +48,8 @@ class AdminPanelProvider extends PanelProvider {
                     ->users([
                         'Admin' => 'admin@taskman-tactics.win',
                     ]),
+                FilamentLogViewerPlugin::make()
+                    ->navigationSort(40),
             ])
             ->middleware([
                 EncryptCookies::class,
