@@ -16,7 +16,9 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
  // ->use(RefreshDatabase::class)
-    ->in('Feature');
+    ->in('Feature', 'Browser');
+
+pest()->browser()->timeout(15_000);
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +46,42 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something() {
-    // ..
+/**
+ * Set Filament resource form state through Livewire (used for non-native selects).
+ *
+ * @param  array<string, mixed>  $data
+ */
+function setFilamentFormState(mixed $page, array $data): mixed {
+    $payload = json_encode($data, JSON_THROW_ON_ERROR);
+
+    return $page->script(<<<JS
+        (() => {
+            const component = [...document.querySelectorAll('[wire\\\\:id]')]
+                .map((el) => window.Livewire.find(el.getAttribute('wire:id')))
+                .find((candidate) => {
+                    if (! candidate || typeof candidate.get !== 'function') {
+                        return false;
+                    }
+
+                    const data = candidate.get('data');
+
+                    return data !== null
+                        && typeof data === 'object'
+                        && ! Array.isArray(data)
+                        && Object.prototype.hasOwnProperty.call(data, 'name');
+                });
+
+            if (! component) {
+                throw new Error('No Filament page Livewire component with form state was found.');
+            }
+
+            const data = {$payload};
+
+            Object.entries(data).forEach(([key, value]) => {
+                component.set('data.' + key, value);
+            });
+
+            return true;
+        })()
+    JS);
 }
