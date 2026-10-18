@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Admins\Tables;
 
+use App\Filament\Resources\Admins\Actions\InviteAdminAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -28,6 +29,9 @@ class AdminsTable {
                     ->dateTime()
                     ->sortable()
                     ->toggleable(),
+            ])
+            ->recordActions([
+                InviteAdminAction::make(),
             ]);
     }
 }

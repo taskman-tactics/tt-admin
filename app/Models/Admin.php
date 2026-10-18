@@ -3,18 +3,21 @@
 namespace App\Models;
 
 use Database\Factories\AdminFactory;
+use Filament\Auth\Notifications\ResetPassword as ResetPasswordNotification;
+use Filament\Facades\Filament;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
 class Admin extends Authenticatable implements FilamentUser, HasAvatar {
     /** @use HasFactory<AdminFactory> */
-    use HasFactory;
+    use HasFactory, Notifiable;
 
     /**
      * @return array<string, string>
@@ -41,5 +44,12 @@ class Admin extends Authenticatable implements FilamentUser, HasAvatar {
 
     public function canAccessPanel(Panel $panel): bool {
         return true;
+    }
+
+    public function sendPasswordResetNotification($token): void {
+        $notification = app(ResetPasswordNotification::class, ['token' => $token]);
+        $notification->url = Filament::getResetPasswordUrl($token, $this);
+
+        $this->notify($notification);
     }
 }
