@@ -2,7 +2,10 @@
 
 namespace App\Enums;
 
-enum DinkType: string {
+use Filament\Support\Colors\Color;
+use Filament\Support\Contracts\HasColor;
+
+enum DinkType: string implements HasColor {
     case Clue = 'CLUE';
     case Collection = 'COLLECTION';
     case Death = 'DEATH';
@@ -31,4 +34,37 @@ enum DinkType: string {
     case XpMilestone = 'XP_MILESTONE';
     case ExternalPlugin = 'EXTERNAL_PLUGIN';
     case GroupBankContents = 'GROUP_BANK_CONTENTS';
+
+    public function getColor(): array {
+        return match ($this) {
+            self::Clue => Color::Amber,
+            self::Collection => Color::Blue,
+            self::Death => Color::Red,
+            self::Level => Color::Green,
+            self::Loot => Color::Yellow,
+            self::Pet => Color::Pink,
+            self::Quest => Color::Indigo,
+            self::Slayer => Color::Orange,
+            self::Speedrun => Color::Cyan,
+            self::KillCount => Color::Rose,
+            self::CombatAchievement => Color::Emerald,
+            self::AchievementDiary => Color::Teal,
+            self::BarbarianAssaultGamble => Color::Fuchsia,
+            self::PlayerKill => Color::Red,
+            self::GroupStorage => Color::Slate,
+            self::GrandExchange => Color::Lime,
+            self::LeaguesArea => Color::Sky,
+            self::LeaguesMastery => Color::Violet,
+            self::LeaguesRelic => Color::Purple,
+            self::LeaguesTask => Color::Blue,
+            self::Login => Color::Green,
+            self::Logout => Color::Gray,
+            self::ToaUnique => Color::Amber,
+            self::Trade => Color::Lime,
+            self::Chat => Color::Sky,
+            self::XpMilestone => Color::Emerald,
+            self::ExternalPlugin => Color::Zinc,
+            self::GroupBankContents => Color::Stone,
+        };
+    }
 }
