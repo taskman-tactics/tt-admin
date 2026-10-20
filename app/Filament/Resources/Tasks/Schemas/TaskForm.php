@@ -3,17 +3,20 @@
 namespace App\Filament\Resources\Tasks\Schemas;
 
 use App\Enums\DropTable;
+use App\Enums\TaskStrategy;
+use App\Filament\Forms\Components\FractionInput;
 use App\Models\Task;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Number;
 use Illuminate\Validation\Rules\Unique;
 
 class TaskForm {
     public static function configure(Schema $schema, bool $includeActivity = true): Schema {
         return $schema
-            ->columns(1)
+            ->columns(2)
             ->components([
                 Select::make('activity_id')
                     ->label('Activity')
@@ -42,14 +45,32 @@ class TaskForm {
                 Select::make('drop_table')
                     ->options(DropTable::class)
                     ->required(),
-                TextInput::make('drop_rate')
-                    ->numeric()
-                    ->step('0.000000001')
+                FractionInput::make('drop_rate')
+                    ->label('Drop rate')
+                    ->numeratorAttribute('drop_rate_numerator')
+                    ->denominatorAttribute('drop_rate_denominator')
                     ->required()
-                    ->rules(['numeric', 'gt:0', 'lt:1']),
+                    ->live(onBlur: true)
+                    ->helperText(function (Get $get): ?string {
+                        $numerator = $get('drop_rate.numerator');
+                        $denominator = $get('drop_rate.denominator');
+
+                        if (! is_numeric($numerator) || ! is_numeric($denominator) || (float) $denominator <= 0) {
+                            return null;
+                        }
+
+                        return Number::percentage(
+                            ((int) $numerator / (float) $denominator) * 100,
+                            maxPrecision: 3,
+                        );
+                    }),
                 TextInput::make('attack_roll')
                     ->required()
                     ->maxLength(255),
+                Select::make('strategy')
+                    ->options(TaskStrategy::class)
+                    ->required()
+                    ->default(TaskStrategy::Regular),
             ]);
     }
 }

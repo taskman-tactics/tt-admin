@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\DropTable;
+use App\Enums\TaskStrategy;
 use App\Filament\Resources\Tasks\Pages\CreateTask;
 use App\Filament\Resources\Tasks\Pages\EditTask;
 use App\Filament\Resources\Tasks\Pages\ListTasks;
@@ -28,6 +29,18 @@ it('lists tasks', function () {
         ->assertCanSeeTableRecords($tasks);
 });
 
+it('displays drop rate as a fraction', function () {
+    $task = Task::factory()->create([
+        'drop_rate_numerator' => 1,
+        'drop_rate_denominator' => 150,
+    ]);
+
+    livewire(ListTasks::class)
+        ->assertOk()
+        ->assertCanSeeTableRecords([$task])
+        ->assertSee('1 / 150');
+});
+
 it('creates a task', function () {
     $activity = Activity::factory()->create();
 
@@ -35,8 +48,12 @@ it('creates a task', function () {
         ->fillForm([
             'activity_id' => $activity->id,
             'name' => 'Mine iron',
+            'strategy' => TaskStrategy::Regular->value,
             'drop_table' => DropTable::Main->value,
-            'drop_rate' => '0.125',
+            'drop_rate' => [
+                'numerator' => 1,
+                'denominator' => 8.5,
+            ],
             'attack_roll' => 'slash',
         ])
         ->call('create')
@@ -47,10 +64,32 @@ it('creates a task', function () {
     assertDatabaseHas(Task::class, [
         'activity_id' => $activity->id,
         'name' => 'Mine iron',
+        'strategy' => TaskStrategy::Regular->value,
         'drop_table' => DropTable::Main->value,
-        'drop_rate' => '0.125000000',
+        'drop_rate_numerator' => 1,
+        'drop_rate_denominator' => 8.5,
         'attack_roll' => 'slash',
     ]);
+});
+
+it('rejects a drop rate greater than 1', function () {
+    $activity = Activity::factory()->create();
+
+    livewire(CreateTask::class)
+        ->fillForm([
+            'activity_id' => $activity->id,
+            'name' => 'Mine iron',
+            'strategy' => TaskStrategy::Regular->value,
+            'drop_table' => DropTable::Main->value,
+            'drop_rate' => [
+                'numerator' => 2,
+                'denominator' => 1,
+            ],
+            'attack_roll' => 'slash',
+        ])
+        ->call('create')
+        ->assertHasFormErrors(['drop_rate'])
+        ->assertNotNotified();
 });
 
 it('updates a task', function () {
@@ -61,8 +100,12 @@ it('updates a task', function () {
     ])
         ->fillForm([
             'name' => 'Chop oak',
+            'strategy' => TaskStrategy::MachineGun->value,
             'drop_table' => DropTable::Pre->value,
-            'drop_rate' => '0.5',
+            'drop_rate' => [
+                'numerator' => 1,
+                'denominator' => 2,
+            ],
             'attack_roll' => 'stab',
         ])
         ->call('save')
@@ -73,8 +116,10 @@ it('updates a task', function () {
         'id' => $task->id,
         'activity_id' => $task->activity_id,
         'name' => 'Chop oak',
+        'strategy' => TaskStrategy::MachineGun->value,
         'drop_table' => DropTable::Pre->value,
-        'drop_rate' => '0.500000000',
+        'drop_rate_numerator' => 1,
+        'drop_rate_denominator' => 2,
         'attack_roll' => 'stab',
     ]);
 });

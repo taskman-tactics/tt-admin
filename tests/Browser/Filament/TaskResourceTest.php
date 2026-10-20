@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\DropTable;
+use App\Enums\TaskStrategy;
 use App\Filament\Resources\Tasks\TaskResource;
 use App\Models\Activity;
 use App\Models\Admin;
@@ -37,8 +38,12 @@ it('creates a task', function () {
     setFilamentFormState($page, [
         'activity_id' => $activity->id,
         'name' => 'Mine iron',
+        'strategy' => TaskStrategy::Regular->value,
         'drop_table' => DropTable::Main->value,
-        'drop_rate' => '0.125',
+        'drop_rate' => [
+            'numerator' => 1,
+            'denominator' => 8.5,
+        ],
         'attack_roll' => 'slash',
     ]);
 
@@ -48,8 +53,10 @@ it('creates a task', function () {
     assertDatabaseHas(Task::class, [
         'activity_id' => $activity->id,
         'name' => 'Mine iron',
+        'strategy' => TaskStrategy::Regular->value,
         'drop_table' => DropTable::Main->value,
-        'drop_rate' => '0.125000000',
+        'drop_rate_numerator' => 1,
+        'drop_rate_denominator' => 8.5,
         'attack_roll' => 'slash',
     ]);
 });
@@ -64,8 +71,12 @@ it('updates a task', function () {
 
     setFilamentFormState($page, [
         'name' => 'Chop oak',
+        'strategy' => TaskStrategy::MachineGun->value,
         'drop_table' => DropTable::Pre->value,
-        'drop_rate' => '0.5',
+        'drop_rate' => [
+            'numerator' => 1,
+            'denominator' => 2,
+        ],
         'attack_roll' => 'stab',
     ]);
 
@@ -76,8 +87,10 @@ it('updates a task', function () {
         'id' => $task->id,
         'activity_id' => $task->activity_id,
         'name' => 'Chop oak',
+        'strategy' => TaskStrategy::MachineGun->value,
         'drop_table' => DropTable::Pre->value,
-        'drop_rate' => '0.500000000',
+        'drop_rate_numerator' => 1,
+        'drop_rate_denominator' => 2,
         'attack_roll' => 'stab',
     ]);
 });

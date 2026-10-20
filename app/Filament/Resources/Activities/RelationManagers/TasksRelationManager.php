@@ -3,13 +3,17 @@
 namespace App\Filament\Resources\Activities\RelationManagers;
 
 use App\Filament\Resources\Tasks\Schemas\TaskForm;
+use App\Models\Task;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\IconPosition;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Number;
 
 class TasksRelationManager extends RelationManager {
     protected static string $relationship = 'tasks';
@@ -27,10 +31,20 @@ class TasksRelationManager extends RelationManager {
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('strategy')
+                    ->badge(),
                 TextColumn::make('drop_table')
                     ->badge(),
                 TextColumn::make('drop_rate')
-                    ->numeric(9),
+                    ->label('Drop rate')
+                    ->state(fn (Task $record): string => "{$record->drop_rate_numerator} / {$record->drop_rate_denominator}")
+                    ->icon(Heroicon::InformationCircle)
+                    ->iconPosition(IconPosition::After)
+                    ->iconColor('gray')
+                    ->tooltip(fn (Task $record): string => Number::percentage(
+                        $record->drop_rate * 100,
+                        maxPrecision: 6,
+                    )),
                 TextColumn::make('attack_roll')
                     ->toggleable(),
             ])
