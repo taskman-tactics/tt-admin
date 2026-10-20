@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\DevCommands;
 use Illuminate\Support\Facades\Date;
@@ -37,6 +38,10 @@ class AppServiceProvider extends ServiceProvider {
             ScheduleCheck::new(),
             PingCheck::new()->url(config('app.url')),
         ]);
+
+        Table::configureUsing(function (Table $table) {
+            $table->poll();
+        });
 
         DevCommands::artisan('schedule:work', 'scheduler')->orange();
 
