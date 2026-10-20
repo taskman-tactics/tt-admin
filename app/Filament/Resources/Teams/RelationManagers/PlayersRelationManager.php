@@ -25,6 +25,8 @@ class PlayersRelationManager extends RelationManager {
                     ->sortable(),
                 TextColumn::make('type')
                     ->badge(),
+                TextColumn::make('rank')
+                    ->badge(),
                 TextColumn::make('discord_id')
                     ->searchable()
                     ->toggleable(),

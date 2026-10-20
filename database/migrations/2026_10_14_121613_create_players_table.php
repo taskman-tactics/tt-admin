@@ -13,6 +13,7 @@ return new class extends Migration {
             $table->enum('type', ['contestant', 'tasker']);
             $table->string('discord_id')->unique();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

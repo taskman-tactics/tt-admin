@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Players\Tables;
 
+use App\Enums\PlayerRank;
 use App\Enums\PlayerType;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -22,6 +23,8 @@ class PlayersTable {
                     ->sortable(),
                 TextColumn::make('type')
                     ->badge(),
+                TextColumn::make('rank')
+                    ->badge(),
                 TextColumn::make('team.name')
                     ->label('Team')
                     ->searchable()
@@ -33,6 +36,8 @@ class PlayersTable {
             ->filters([
                 SelectFilter::make('type')
                     ->options(PlayerType::class),
+                SelectFilter::make('rank')
+                    ->options(PlayerRank::class),
                 SelectFilter::make('team_id')
                     ->relationship('team', 'name')
                     ->searchable()

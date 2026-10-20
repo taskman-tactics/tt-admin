@@ -17,7 +17,7 @@ class AdminSeeder extends Seeder {
             [
                 'name' => $name,
                 'avatar_url' => 'https://ui-avatars.com/api/?name='.urlencode($name).'&background=0D8ABC&color=fff',
-                'discord_user_id' => '987654321098765432',
+                'discord_user_id' => null,
                 'password' => 'password123',
                 'email_verified_at' => now(),
             ],

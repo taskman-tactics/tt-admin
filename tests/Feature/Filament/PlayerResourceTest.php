@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\PlayerRank;
 use App\Filament\Resources\Players\Pages\ListPlayers;
 use App\Models\Admin;
 use App\Models\Player;
@@ -19,5 +20,14 @@ it('lists players', function () {
     livewire(ListPlayers::class)
         ->assertOk()
         ->assertCanSeeTableRecords($players)
-        ->assertTableColumnExists('avatar_url');
+        ->assertTableColumnExists('avatar_url')
+        ->assertTableColumnExists('rank');
+});
+
+it('casts rank to a player rank', function () {
+    $player = Player::factory()->create([
+        'rank' => PlayerRank::Captain,
+    ]);
+
+    expect($player->refresh()->rank)->toBe(PlayerRank::Captain);
 });
