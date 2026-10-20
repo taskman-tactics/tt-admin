@@ -35,7 +35,8 @@ class TerritoriesTable {
                     ->placeholder('Unheld')
                     ->searchable(),
                 TextColumn::make('captured_at')
-                    ->dateTime()
+                    ->since()
+                    ->dateTimeTooltip()
                     ->sortable()
                     ->toggleable(),
             ])

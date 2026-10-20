@@ -26,7 +26,8 @@ class AdminsTable {
                     ->searchable()
                     ->toggleable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->since()
+                    ->dateTimeTooltip()
                     ->sortable()
                     ->toggleable(),
             ])
