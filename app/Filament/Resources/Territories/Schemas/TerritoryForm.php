@@ -88,24 +88,7 @@ class TerritoryForm {
                                 'integer',
                                 'min:0',
                                 fn (Get $get): string => 'lte:'.(int) $get('max_hitpoints'),
-                            ])
-                            ->helperText('Create sets current hitpoints equal to base hitpoints.'),
-                    ]),
-                Section::make('Holding')
-                    ->columnSpanFull()
-                    ->columns(2)
-                    ->schema([
-                        Select::make('captured_by_team_id')
-                            ->label('Holder')
-                            ->relationship('capturedBy', 'name')
-                            ->searchable()
-                            ->preload()
-                            ->nullable()
-                            ->requiredWith('captured_at'),
-                        DateTimePicker::make('captured_at')
-                            ->seconds(false)
-                            ->nullable()
-                            ->requiredWith('captured_by_team_id'),
+                            ]),
                     ]),
             ]);
     }

@@ -27,6 +27,7 @@ class TerritoriesTable {
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('current_hitpoints')
+                    ->label('Current Hitpoints')
                     ->numeric(0)
                     ->sortable(),
                 TextColumn::make('capturedBy.name')

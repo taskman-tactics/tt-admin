@@ -15,9 +15,6 @@ class TeamsTable {
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('discord_role_id')
-                    ->searchable()
-                    ->toggleable(),
                 TextColumn::make('points')
                     ->numeric(0)
                     ->sortable(),
