@@ -56,7 +56,7 @@ it('invites an admin by setting their email and sending a password reset', funct
         ->callAction(TestAction::make('invite')->table($admin), [
             'email' => 'invited@example.com',
         ])
-        ->assertHasNoActionErrors()
+        ->assertHasNoFormErrors()
         ->assertNotified();
 
     assertDatabaseHas(Admin::class, [
@@ -84,5 +84,5 @@ it('validates the invite email is unique', function () {
         ->callAction(TestAction::make('invite')->table($admin), [
             'email' => 'taken@example.com',
         ])
-        ->assertHasActionErrors(['email']);
+        ->assertHasFormErrors(['email']);
 });

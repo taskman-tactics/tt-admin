@@ -1,0 +1,101 @@
+<?php
+
+use App\Models\Activity;
+use App\Models\Player;
+use App\Models\Region;
+use App\Models\Task;
+use App\Models\Team;
+use App\Models\Territory;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+it('lists regions as a public json api collection', function () {
+    $region = Region::factory()->create(['name' => 'Misthalin']);
+
+    $this->getJson('/api/regions')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.api+json')
+        ->assertJsonPath('data.0.type', 'regions')
+        ->assertJsonPath('data.0.id', (string) $region->id)
+        ->assertJsonPath('data.0.attributes.name', 'Misthalin');
+});
+
+it('lists territories as a public json api collection', function () {
+    $territory = Territory::factory()->create(['name' => 'Lumbridge']);
+
+    $this->getJson('/api/territories')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.api+json')
+        ->assertJsonPath('data.0.type', 'territories')
+        ->assertJsonPath('data.0.id', (string) $territory->id)
+        ->assertJsonPath('data.0.attributes.name', 'Lumbridge')
+        ->assertJsonPath('data.0.attributes.slug', $territory->slug);
+});
+
+it('lists activities as a public json api collection', function () {
+    $activity = Activity::factory()->create(['name' => 'Goblin Raids', 'kph' => 42]);
+
+    $this->getJson('/api/activities')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.api+json')
+        ->assertJsonPath('data.0.type', 'activities')
+        ->assertJsonPath('data.0.id', (string) $activity->id)
+        ->assertJsonPath('data.0.attributes.name', 'Goblin Raids')
+        ->assertJsonPath('data.0.attributes.kph', 42);
+});
+
+it('lists tasks as a public json api collection', function () {
+    $task = Task::factory()->create([
+        'name' => 'Bronze Dagger',
+        'drop_rate_numerator' => 1,
+        'drop_rate_denominator' => 8,
+    ]);
+
+    $this->getJson('/api/tasks')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.api+json')
+        ->assertJsonPath('data.0.type', 'tasks')
+        ->assertJsonPath('data.0.id', (string) $task->id)
+        ->assertJsonPath('data.0.attributes.name', 'Bronze Dagger')
+        ->assertJsonPath('data.0.attributes.drop_rate', 0.125);
+});
+
+it('lists teams as a public json api collection', function () {
+    $team = Team::factory()->create(['name' => 'Blue Team', 'points' => 100]);
+
+    $this->getJson('/api/teams')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.api+json')
+        ->assertJsonPath('data.0.type', 'teams')
+        ->assertJsonPath('data.0.id', (string) $team->id)
+        ->assertJsonPath('data.0.attributes.name', 'Blue Team')
+        ->assertJsonPath('data.0.attributes.points', 100);
+});
+
+it('lists players as a public json api collection', function () {
+    $player = Player::factory()->create(['name' => 'Zezima']);
+
+    $this->getJson('/api/players')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.api+json')
+        ->assertJsonPath('data.0.type', 'players')
+        ->assertJsonPath('data.0.id', (string) $player->id)
+        ->assertJsonPath('data.0.attributes.name', 'Zezima')
+        ->assertJsonPath('data.0.attributes.type', $player->type->value)
+        ->assertJsonPath('data.0.attributes.rank', $player->rank->value);
+});
+
+it('includes related resources when requested', function () {
+    $region = Region::factory()->create(['name' => 'Asgarnia']);
+    Territory::factory()->create([
+        'region_id' => $region->id,
+        'name' => 'Falador',
+    ]);
+
+    $this->getJson('/api/regions?include=territories')
+        ->assertOk()
+        ->assertJsonPath('data.0.relationships.territories.data.0.type', 'territories')
+        ->assertJsonPath('included.0.type', 'territories')
+        ->assertJsonPath('included.0.attributes.name', 'Falador');
+});
