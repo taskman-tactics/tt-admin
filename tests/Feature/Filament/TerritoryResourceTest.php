@@ -5,9 +5,11 @@ use App\Filament\Resources\Territories\Pages\EditTerritory;
 use App\Filament\Resources\Territories\Pages\ListTerritories;
 use App\Models\Admin;
 use App\Models\Region;
+use App\Models\Team;
 use App\Models\Territory;
 use Filament\Actions\DeleteAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\assertDatabaseMissing;
@@ -91,5 +93,54 @@ it('deletes a territory', function () {
 
     assertDatabaseMissing(Territory::class, [
         'id' => $territory->id,
+    ]);
+});
+
+it('sets captured_at to now when the holder team changes', function () {
+    $this->freezeTime();
+
+    $team = Team::factory()->create();
+    $territory = Territory::factory()->create([
+        'captured_by_team_id' => null,
+        'captured_at' => null,
+    ]);
+
+    livewire(EditTerritory::class, [
+        'record' => $territory->id,
+    ])
+        ->fillForm([
+            'captured_by_team_id' => $team->id,
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors()
+        ->assertNotified();
+
+    $territory->refresh();
+
+    expect($territory->captured_by_team_id)->toBe($team->id)
+        ->and($territory->captured_at?->equalTo(now()->startOfMinute()))->toBeTrue();
+});
+
+it('clears captured_at when the holder team is cleared', function () {
+    $team = Team::factory()->create();
+    $territory = Territory::factory()->create([
+        'captured_by_team_id' => $team->id,
+        'captured_at' => Carbon::parse('2026-01-15 12:00:00'),
+    ]);
+
+    livewire(EditTerritory::class, [
+        'record' => $territory->id,
+    ])
+        ->fillForm([
+            'captured_by_team_id' => null,
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors()
+        ->assertNotified();
+
+    assertDatabaseHas(Territory::class, [
+        'id' => $territory->id,
+        'captured_by_team_id' => null,
+        'captured_at' => null,
     ]);
 });

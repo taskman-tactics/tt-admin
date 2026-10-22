@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Territories\Schemas;
 
 use App\Models\Territory;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -88,6 +89,29 @@ class TerritoryForm {
                                 'min:0',
                                 fn (Get $get): string => 'lte:'.(int) $get('max_hitpoints'),
                             ]),
+                    ]),
+                Section::make('Holding')
+                    ->columnSpanFull()
+                    ->columns(2)
+                    ->schema([
+                        Select::make('captured_by_team_id')
+                            ->label('Holder')
+                            ->relationship('capturedBy', 'name')
+                            ->searchable()
+                            ->preload()
+                            ->nullable()
+                            ->requiredWith('captured_at')
+                            ->live()
+                            ->afterStateUpdated(function (Set $set, mixed $state): void {
+                                $set(
+                                    'captured_at',
+                                    filled($state) ? now()->format('Y-m-d H:i') : null,
+                                );
+                            }),
+                        DateTimePicker::make('captured_at')
+                            ->seconds(false)
+                            ->nullable()
+                            ->requiredWith('captured_by_team_id'),
                     ]),
             ]);
     }
