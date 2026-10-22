@@ -1,13 +1,19 @@
 <?php
 
+use App\Enums\DropTable;
+use App\Enums\TaskStrategy;
+use App\Filament\Resources\Territories\Export\TerritoryMtsExporter;
 use App\Filament\Resources\Territories\Pages\CreateTerritory;
 use App\Filament\Resources\Territories\Pages\EditTerritory;
 use App\Filament\Resources\Territories\Pages\ListTerritories;
+use App\Models\Activity;
 use App\Models\Admin;
 use App\Models\Region;
+use App\Models\Task;
 use App\Models\Team;
 use App\Models\Territory;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 
@@ -143,4 +149,60 @@ it('clears captured_at when the holder team is cleared', function () {
         'captured_by_team_id' => null,
         'captured_at' => null,
     ]);
+});
+
+it('exports a territory as an mts download', function () {
+    $territory = Territory::factory()->create([
+        'name' => 'Paddewwa',
+        'slug' => 'paddewwa',
+        'base_hitpoints' => 6,
+        'max_hitpoints' => 12,
+    ]);
+
+    $activity = Activity::factory()->create([
+        'territory_id' => $territory->id,
+        'name' => 'Scurrius',
+        'kph' => 60,
+    ]);
+
+    Task::factory()->create([
+        'activity_id' => $activity->id,
+        'name' => 'Scurrius Spine',
+        'strategy' => TaskStrategy::MachineGun,
+        'drop_table' => DropTable::Tertiary,
+        'drop_rate_numerator' => 1,
+        'drop_rate_denominator' => 33,
+        'attack_roll' => '1d2-1',
+    ]);
+
+    $expected = TerritoryMtsExporter::toMts($territory->fresh());
+
+    livewire(ListTerritories::class)
+        ->callAction(TestAction::make('export')->table($territory))
+        ->assertFileDownloaded('paddewwa.mts', $expected);
+});
+
+it('bulk exports selected territories as a zip download', function () {
+    $territories = Territory::factory()->count(2)->create();
+
+    foreach ($territories as $territory) {
+        $activity = Activity::factory()->create([
+            'territory_id' => $territory->id,
+            'name' => 'Boss',
+            'kph' => 10,
+        ]);
+
+        Task::factory()->create([
+            'activity_id' => $activity->id,
+            'name' => 'Loot',
+            'drop_rate_numerator' => 1,
+            'drop_rate_denominator' => 100,
+            'attack_roll' => '1d6',
+        ]);
+    }
+
+    livewire(ListTerritories::class)
+        ->selectTableRecords($territories)
+        ->callAction(TestAction::make('export')->table()->bulk())
+        ->assertFileDownloaded('territories.zip');
 });

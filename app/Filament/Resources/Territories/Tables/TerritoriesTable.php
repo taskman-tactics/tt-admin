@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Territories\Tables;
 
+use App\Filament\Resources\Territories\Actions\ExportTerritoriesZipBulkAction;
+use App\Filament\Resources\Territories\Actions\ExportTerritoryAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -47,11 +48,12 @@ class TerritoriesTable {
                     ->preload(),
             ])
             ->recordActions([
-                EditAction::make(),
+                ExportTerritoryAction::make(),
                 DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    ExportTerritoriesZipBulkAction::make(),
                     DeleteBulkAction::make(),
                 ]),
             ]);
