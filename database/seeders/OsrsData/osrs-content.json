@@ -1,0 +1,1602 @@
+{
+  "Wilderness": {
+    "territories": {
+      "Annakarl": {
+        "base_hitpoints": 6,
+        "max_hitpoints": 9,
+        "activities": {
+          "Revenant Dark Beast": {
+            "kph": 120,
+            "tasks": {
+              "Amulet Of Avarice": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "2d6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Revenant Weapon": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 3226,
+                "attack_roll": "1d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Emblem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Totem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1210,
+                "attack_roll": "1d2+2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Statuette": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 2420,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Medallion": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Effigy": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+5",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Relic": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Callisto": {
+            "kph": 100,
+            "tasks": {
+              "Voidwaker Hilt": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 360,
+                "attack_roll": "3d6+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Two Handed Sword": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Claws Of Callisto": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 196,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Tyrannical Ring": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Scorpia": {
+            "kph": 80,
+            "tasks": {
+              "Odium Shard 3": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Malediction Shard 3": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Chaos Elemental": {
+            "kph": 80,
+            "tasks": {
+              "Pet Chaos Elemental": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 300,
+                "attack_roll": "1d6",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Enchanting Glories": {
+            "kph": 2016,
+            "tasks": {
+              "Eternal Glory": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 25000,
+                "attack_roll": "2d20",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Bleakwater": {
+        "base_hitpoints": 6,
+        "max_hitpoints": 9,
+        "activities": {
+          "Revenant Dark Beast": {
+            "kph": 120,
+            "tasks": {
+              "Amulet Of Avarice": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "2d6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Revenant Weapon": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 3226,
+                "attack_roll": "1d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Emblem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Totem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1210,
+                "attack_roll": "1d2+2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Statuette": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 2420,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Medallion": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Effigy": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+5",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Relic": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Vetion": {
+            "kph": 40,
+            "tasks": {
+              "Voidwaker Blade": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 360,
+                "attack_roll": "3d6+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Two Handed Sword": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Skull Of Vetion": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 196,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ring Of The Gods": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Venenatis": {
+            "kph": 60,
+            "tasks": {
+              "Voidwaker Gem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 360,
+                "attack_roll": "3d6+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Two Handed Sword": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Fangs Of Venenatis": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 196,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Treasonous Ring": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Carrallanger": {
+        "base_hitpoints": 6,
+        "max_hitpoints": 9,
+        "activities": {
+          "Revenant Dark Beast": {
+            "kph": 120,
+            "tasks": {
+              "Amulet Of Avarice": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "2d6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Revenant Weapon": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 3226,
+                "attack_roll": "1d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Emblem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Totem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1210,
+                "attack_roll": "1d2+2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Statuette": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 2420,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Medallion": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Effigy": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+5",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Relic": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Calvarion": {
+            "kph": 45,
+            "tasks": {
+              "Voidwaker Blade": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 912,
+                "attack_roll": "2d6+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Two Handed Sword": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 358,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 358,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Skull Of Vetion": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 618,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ring Of The Gods": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 716,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Spindel": {
+            "kph": 60,
+            "tasks": {
+              "Voidwaker Gem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 912,
+                "attack_roll": "2d6+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Two Handed Sword": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 358,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 358,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Fangs Of Venenatis": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 618,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Treasonous Ring": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 716,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Corporeal Beast": {
+            "kph": 12,
+            "tasks": {
+              "Spectral Sigil": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1365,
+                "attack_roll": "4d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Arcane Sigil": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1365,
+                "attack_roll": "4d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Alysian Sigil": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4095,
+                "attack_roll": "4d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Dareeyak": {
+        "base_hitpoints": 6,
+        "max_hitpoints": 9,
+        "activities": {
+          "Revenant Dark Beast": {
+            "kph": 120,
+            "tasks": {
+              "Amulet Of Avarice": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "2d6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Revenant Weapon": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 3226,
+                "attack_roll": "1d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Emblem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Totem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1210,
+                "attack_roll": "1d2+2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Statuette": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 2420,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Medallion": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Effigy": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+5",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Relic": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Artio": {
+            "kph": 50,
+            "tasks": {
+              "Voidwaker Hilt": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 912,
+                "attack_roll": "2d6+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Two Handed Sword": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 358,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 358,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Claws Of Callisto": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 618,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Tyrannical Ring": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 716,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Crazy Archaeologist": {
+            "kph": 95,
+            "tasks": {
+              "Odium Shard 2": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Malediction Shard 2": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Fedora": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 128,
+                "attack_roll": "1d2",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Wilderness God Wars Dungeon": {
+            "kph": 200,
+            "tasks": {
+              "Ecumenical Key": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 45,
+                "attack_roll": "1d3-2",
+                "drop_table": "tertiary",
+                "strategy": "machine-gun"
+              }
+            }
+          }
+        }
+      },
+      "Ghorrock Dungeon": {
+        "base_hitpoints": 6,
+        "max_hitpoints": 9,
+        "activities": {
+          "Phantom Muspah": {
+            "kph": 27,
+            "tasks": {
+              "Ancient Icon": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 50,
+                "attack_roll": "1d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Venator Shard": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 100,
+                "attack_roll": "1d4+2d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Duke Sucellus": {
+            "kph": 37,
+            "tasks": {
+              "Chromium Ingot": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 240,
+                "attack_roll": "1d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Magus Vestige Part": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 240,
+                "attack_roll": "1d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Eye Of The Duke": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 720,
+                "attack_roll": "2d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Virtus Piece": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 720,
+                "attack_roll": "2d6+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Awakeners Orb": {
+                "drop_rate_numerator": 2,
+                "drop_rate_denominator": 97,
+                "attack_roll": "2d3-1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Old Ghorrock": {
+        "base_hitpoints": 6,
+        "max_hitpoints": 9,
+        "activities": {
+          "Revenant Dark Beast": {
+            "kph": 120,
+            "tasks": {
+              "Amulet Of Avarice": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "2d6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Revenant Weapon": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 3226,
+                "attack_roll": "1d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Emblem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Totem": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1210,
+                "attack_roll": "1d2+2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Statuette": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 2420,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Medallion": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Effigy": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+5",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Relic": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 4840,
+                "attack_roll": "1d2+6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Ancient Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1613,
+                "attack_roll": "1d2+3",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "King Black Dragon": {
+            "kph": 75,
+            "tasks": {
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1000,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Dragon Med Helm": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 128,
+                "attack_roll": "1d2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Kbd Heads": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 128,
+                "attack_roll": "1d3",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Chaos Fanatic": {
+            "kph": 80,
+            "tasks": {
+              "Odium Shard 12": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Malediction Shard 1": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "The Abyss": {
+        "base_hitpoints": 7,
+        "max_hitpoints": 12,
+        "activities": {
+          "Abyssal Sire": {
+            "kph": 44,
+            "tasks": {
+              "Unsired": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 100,
+                "attack_roll": "1d8",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Leviathan": {
+            "kph": 27,
+            "tasks": {
+              "Chromium Ingot": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d10+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Venator Vestige Part": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d10+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Leviathans Lure": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 768,
+                "attack_roll": "2d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Virtus Piece": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 768,
+                "attack_roll": "2d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Awakeners Orb": {
+                "drop_rate_numerator": 5,
+                "drop_rate_denominator": 268,
+                "attack_roll": "2d4-1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Asgarnia": {
+    "territories": {
+      "Asgarnia Major": {
+        "base_hitpoints": 7,
+        "max_hitpoints": 12,
+        "activities": {
+          "Skeletal Wyverns": {
+            "kph": 90,
+            "tasks": {
+              "Chromium Ingot": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "3d6",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Royal Titans": {
+            "kph": 55,
+            "tasks": {
+              "Elemental Staff Crown": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 150,
+                "attack_roll": "1d8+1d4-1",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Giant Mole": {
+            "kph": 125,
+            "tasks": {
+              "Immaculate Mole Skin": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 50,
+                "attack_roll": "1d2-1",
+                "drop_table": "tertiary",
+                "strategy": "machine-gun"
+              }
+            }
+          },
+          "Cerberus": {
+            "kph": 65,
+            "tasks": {
+              "Primordial Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 520,
+                "attack_roll": "1d12+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Pegasian Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 520,
+                "attack_roll": "1d12+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Eternal Crystal": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 520,
+                "attack_roll": "1d12+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Smouldering Stone": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 520,
+                "attack_roll": "1d12+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Lassar": {
+        "base_hitpoints": 7,
+        "max_hitpoints": 12,
+        "activities": {
+          "The Whisperer": {
+            "kph": 21,
+            "tasks": {
+              "Chromium Ingot": {
+                "drop_rate_numerator": 10,
+                "drop_rate_denominator": 1707,
+                "attack_roll": "1d10+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Bellator Vestige Part": {
+                "drop_rate_numerator": 10,
+                "drop_rate_denominator": 1707,
+                "attack_roll": "1d10+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Sirens Staff": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "2d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Virtus Piece": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "2d8+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Awakeners Orb": {
+                "drop_rate_numerator": 2,
+                "drop_rate_denominator": 69,
+                "attack_roll": "2d4-1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Morytania": {
+    "territories": {
+      "Barrows": {
+        "base_hitpoints": 8,
+        "max_hitpoints": 12,
+        "activities": {
+          "Barrows": {
+            "kph": 20,
+            "tasks": {
+              "Ahrims Armor": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 816,
+                "attack_roll": "1d4",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Ahrims Weapon": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 2448,
+                "attack_roll": "3d12kh",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Dharoks Armor": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 816,
+                "attack_roll": "1d4",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Dharoks Weapon": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 2448,
+                "attack_roll": "1d20",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Guthans Armor": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 816,
+                "attack_roll": "1d4",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Guthans Weapon": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 2448,
+                "attack_roll": "1d10",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Karils Armor": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 816,
+                "attack_roll": "1d4",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Karils Weapon": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 2448,
+                "attack_roll": "1d10, 1d6",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Torags Armor": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 816,
+                "attack_roll": "1d4",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Torags Weapon": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 2448,
+                "attack_roll": "2d8",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Veracs Armor": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 816,
+                "attack_roll": "1d4",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Veracs Weapon": {
+                "drop_rate_numerator": 7,
+                "drop_rate_denominator": 2448,
+                "attack_roll": "1d8+4",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Gravewater": {
+        "base_hitpoints": 8,
+        "max_hitpoints": 12,
+        "activities": {
+          "Araxxor": {
+            "kph": 38,
+            "tasks": {
+              "Araxyte Fang": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 600,
+                "attack_roll": "2d6",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Noxious Halberd Piece": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 200,
+                "attack_roll": "1d8",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Phosanis Nightmare": {
+            "kph": 9,
+            "tasks": {
+              "Inquisitor Or Nightmare Staff": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 140,
+                "attack_roll": "1d12",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Orbs": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 533,
+                "attack_roll": "1d12",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Cave Horrors": {
+            "kph": 450,
+            "tasks": {
+              "Black Mask": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d2",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Kharyll": {
+        "base_hitpoints": 4,
+        "max_hitpoints": 6,
+        "activities": {
+          "Infernal Mages": {
+            "kph": 400,
+            "tasks": {
+              "Mystic Hat Dark": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d3",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Mystic Boots Dark": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d3",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Gargoyles": {
+            "kph": 300,
+            "tasks": {
+              "Granite Maul": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Mystic Robe Top Dark": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d3",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Aberrant Spectres": {
+            "kph": 250,
+            "tasks": {
+              "Mystic Robe Bottom Dark": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d3",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Banshees": {
+            "kph": 600,
+            "tasks": {
+              "Mystic Gloves Dark": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d3",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Abyssal Demon": {
+            "kph": 600,
+            "tasks": {
+              "Abyssal Whip": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 512,
+                "attack_roll": "1d2",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Grotesque Guardians": {
+            "kph": 34,
+            "tasks": {
+              "Granite Maul": {
+                "drop_rate_numerator": 2,
+                "drop_rate_denominator": 250,
+                "attack_roll": "1d2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Granite Gloves": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 250,
+                "attack_roll": "1d4+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Granite Ring": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 250,
+                "attack_roll": "1d4+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Granite Hammer": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 375,
+                "attack_roll": "2d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Black Tourmaline Core": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 500,
+                "attack_roll": "2d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Ghouls": {
+            "kph": 750,
+            "tasks": {
+              "Champion Scroll": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 5000,
+                "attack_roll": "1d2+1",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Shades Of Mortton": {
+            "kph": 375,
+            "tasks": {
+              "Any Lock": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 60,
+                "attack_roll": "1d2-1",
+                "drop_table": "main",
+                "strategy": "machine-gun"
+              }
+            }
+          }
+        }
+      },
+      "Vampyrium & Darkmeyer": {
+        "base_hitpoints": 7,
+        "max_hitpoints": 12,
+        "activities": {
+          "Maggot King": {
+            "kph": 33,
+            "tasks": {
+              "Crimson Kisten": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 520,
+                "attack_roll": "2d8",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Elder Venator Fang": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 340,
+                "attack_roll": "1d10",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Pickpocketing Vyres": {
+            "kph": 720,
+            "tasks": {
+              "Blood Shard": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 5000,
+                "attack_roll": "1d8, 1d8",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Vyrewatch Sentinel": {
+            "kph": 150,
+            "tasks": {
+              "Blood Shard": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1000,
+                "attack_roll": "1d8",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Hallowed Sepulchre": {
+            "kph": 7,
+            "tasks": {
+              "Ring Of Endurance": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 200,
+                "attack_roll": "4d6",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Ver Sinhaza": {
+        "base_hitpoints": 12,
+        "max_hitpoints": 18,
+        "activities": {
+          "Theater Of Blood Normal": {
+            "kph": 3,
+            "tasks": {
+              "Avernic Defender": {
+                "drop_rate_numerator": 20,
+                "drop_rate_denominator": 1729,
+                "attack_roll": "1d10+2",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Ghrazi Rapier": {
+                "drop_rate_numerator": 5,
+                "drop_rate_denominator": 1729,
+                "attack_roll": "2d8+1",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Sanguinesti Staff": {
+                "drop_rate_numerator": 5,
+                "drop_rate_denominator": 1729,
+                "attack_roll": "2d8+1",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Justiciar Piece": {
+                "drop_rate_numerator": 15,
+                "drop_rate_denominator": 1729,
+                "attack_roll": "2d8+1",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Scythe Of Vitur": {
+                "drop_rate_numerator": 5,
+                "drop_rate_denominator": 3458,
+                "attack_roll": "9d4",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Kharidian Desert": {
+    "territories": {
+      "Jaltevas Pyramid": {
+        "base_hitpoints": 12,
+        "max_hitpoints": 18,
+        "activities": {
+          "Tombs Of Amascust 400": {
+            "kph": 2,
+            "tasks": {
+              "Lightbearer": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 304,
+                "attack_roll": "2d6",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Osmumtens Fang": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 380,
+                "attack_roll": "2d6",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Masori Piece": {
+                "drop_rate_numerator": 9,
+                "drop_rate_denominator": 760,
+                "attack_roll": "2d8+1",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Elidinis Ward": {
+                "drop_rate_numerator": 5,
+                "drop_rate_denominator": 844,
+                "attack_roll": "4d6",
+                "drop_table": "pre",
+                "strategy": "regular"
+              },
+              "Tumekens Shadow": {
+                "drop_rate_numerator": 3,
+                "drop_rate_denominator": 1520,
+                "attack_roll": "9d4",
+                "drop_table": "pre",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      },
+      "Kharidian Desert": {
+        "base_hitpoints": 5,
+        "max_hitpoints": 8,
+        "activities": {
+          "Tempoross Solo": {
+            "kph": 90,
+            "tasks": {
+              "Fish Barrel": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 400,
+                "attack_roll": "1d2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Tackle Box": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 400,
+                "attack_roll": "1d2",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Big Harpoonfish": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1600,
+                "attack_roll": "2d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              },
+              "Tome Of Water": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 1600,
+                "attack_roll": "2d4",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Kalphite Queen": {
+            "kph": 37,
+            "tasks": {
+              "Dragon Chainbody": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 128,
+                "attack_roll": "1d2",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Dragon Two Handed Sword": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 256,
+                "attack_roll": "1d2",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Dragon Pickaxe": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 400,
+                "attack_roll": "1d2",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              },
+              "Kq Head": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 128,
+                "attack_roll": "1d6",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Pyramid Plunder": {
+            "kph": 20,
+            "tasks": {
+              "Pharaos Sceptre": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 69,
+                "attack_roll": "1d6+1",
+                "drop_table": "tertiary",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Misthalin": {
+    "territories": {
+      "Paddewwa": {
+        "base_hitpoints": 6,
+        "max_hitpoints": 12,
+        "activities": {
+          "Scurrius": {
+            "kph": 60,
+            "tasks": {
+              "Scurrius Spine": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 33,
+                "attack_roll": "1d2-1",
+                "drop_table": "tertiary",
+                "strategy": "machine-gun"
+              }
+            }
+          },
+          "Obors Chest": {
+            "kph": 12,
+            "tasks": {
+              "Hill Giant Club": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 118,
+                "attack_roll": "1d10+1",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          },
+          "Bryophytas Chest": {
+            "kph": 9,
+            "tasks": {
+              "Bryophytas Essence": {
+                "drop_rate_numerator": 1,
+                "drop_rate_denominator": 118,
+                "attack_roll": "2d6+2",
+                "drop_table": "main",
+                "strategy": "regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

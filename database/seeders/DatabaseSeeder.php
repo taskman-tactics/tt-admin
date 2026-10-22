@@ -14,6 +14,10 @@ class DatabaseSeeder extends Seeder {
     public function run(): void {
         $this->call([
             AdminSeeder::class,
+            RegionSeeder::class,
+            TerritorySeeder::class,
+            ActivitySeeder::class,
+            TaskSeeder::class,
         ]);
     }
 }
