@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ActivityController extends Controller {
     /**
-     * Display a listing of the resource.
+     * List activities.
      */
     public function index(): AnonymousResourceCollection {
         return ActivityResource::collection(Activity::query()->orderBy('name')->get());

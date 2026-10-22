@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class TeamController extends Controller {
     /**
-     * Display a listing of the resource.
+     * List teams.
      */
     public function index(): AnonymousResourceCollection {
         return TeamResource::collection(Team::query()->orderBy('name')->get());

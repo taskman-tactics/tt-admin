@@ -3,11 +3,13 @@
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Dedoc\Scramble\Scramble;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\DevCommands;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Spatie\Health\Checks\Checks\DatabaseCheck;
@@ -46,6 +48,21 @@ class AppServiceProvider extends ServiceProvider {
         DevCommands::artisan('schedule:work', 'scheduler')->orange();
 
         $this->configureDefaults();
+        $this->configureApiDocumentation();
+    }
+
+    /**
+     * Configure Scramble OpenAPI docs for the public JSON:API (dev dependency).
+     */
+    protected function configureApiDocumentation(): void {
+        if (! class_exists(Scramble::class)) {
+            return;
+        }
+
+        Gate::define('viewApiDocs', fn (?object $user = null): bool => ! app()->isProduction());
+
+        Scramble::configure()
+            ->jsonApi(maxRelationshipDepth: 2);
     }
 
     /**

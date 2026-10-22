@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class TerritoryController extends Controller {
     /**
-     * Display a listing of the resource.
+     * List territories.
      */
     public function index(): AnonymousResourceCollection {
         return TerritoryResource::collection(Territory::query()->orderBy('name')->get());

@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class PlayerController extends Controller {
     /**
-     * Display a listing of the resource.
+     * List players.
      */
     public function index(): AnonymousResourceCollection {
         return PlayerResource::collection(Player::query()->orderBy('name')->get());

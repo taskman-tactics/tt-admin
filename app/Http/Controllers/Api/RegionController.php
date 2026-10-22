@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class RegionController extends Controller {
     /**
-     * Display a listing of the resource.
+     * List regions.
      */
     public function index(): AnonymousResourceCollection {
         return RegionResource::collection(Region::query()->orderBy('name')->get());

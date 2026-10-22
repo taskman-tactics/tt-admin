@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class TaskController extends Controller {
     /**
-     * Display a listing of the resource.
+     * List tasks.
      */
     public function index(): AnonymousResourceCollection {
         return TaskResource::collection(Task::query()->orderBy('name')->get());
