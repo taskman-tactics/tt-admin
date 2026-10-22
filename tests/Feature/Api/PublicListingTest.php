@@ -7,6 +7,7 @@ use App\Models\Task;
 use App\Models\Team;
 use App\Models\Territory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
@@ -62,7 +63,9 @@ it('lists tasks as a public json api collection', function () {
 });
 
 it('lists teams as a public json api collection', function () {
-    $team = Team::factory()->create(['name' => 'Blue Team', 'points' => 100]);
+    Storage::fake('images');
+
+    $team = Team::factory()->withImages()->create(['name' => 'Blue Team', 'points' => 100]);
 
     $this->getJson('/api/teams')
         ->assertOk()
@@ -70,7 +73,9 @@ it('lists teams as a public json api collection', function () {
         ->assertJsonPath('data.0.type', 'teams')
         ->assertJsonPath('data.0.id', (string) $team->id)
         ->assertJsonPath('data.0.attributes.name', 'Blue Team')
-        ->assertJsonPath('data.0.attributes.points', 100);
+        ->assertJsonPath('data.0.attributes.points', 100)
+        ->assertJsonPath('data.0.attributes.icon_url', Storage::disk('images')->url($team->icon_url))
+        ->assertJsonPath('data.0.attributes.avatar_url', Storage::disk('images')->url($team->avatar_url));
 });
 
 it('lists players as a public json api collection', function () {

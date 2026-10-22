@@ -4,7 +4,9 @@ namespace App\Filament\Resources\Teams\Tables;
 
 use App\Models\Player;
 use Deldius\UserField\UserColumn;
+use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ColorColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -13,6 +15,14 @@ class TeamsTable {
         return $table
             ->defaultSort('name')
             ->columns([
+                ImageColumn::make('icon_url')
+                    ->label('Icon')
+                    ->disk('images')
+                    ->circular(),
+                ImageColumn::make('avatar_url')
+                    ->label('Avatar')
+                    ->disk('images')
+                    ->circular(),
                 ColorColumn::make('color'),
                 TextColumn::make('name')
                     ->searchable()
@@ -29,6 +39,9 @@ class TeamsTable {
                 UserColumn::make('soldiers')
                     ->label('Soldiers')
                     ->description(fn (?Player $user): string => $user?->type->getLabel() ?? ''),
+            ])
+            ->recordActions([
+                EditAction::make(),
             ]);
     }
 }

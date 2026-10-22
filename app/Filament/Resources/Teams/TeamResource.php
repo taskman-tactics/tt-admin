@@ -2,12 +2,15 @@
 
 namespace App\Filament\Resources\Teams;
 
+use App\Filament\Resources\Teams\Pages\EditTeam;
 use App\Filament\Resources\Teams\Pages\ListTeams;
 use App\Filament\Resources\Teams\RelationManagers\PlayersRelationManager;
+use App\Filament\Resources\Teams\Schemas\TeamForm;
 use App\Filament\Resources\Teams\Tables\TeamsTable;
 use App\Models\Team;
 use BackedEnum;
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -22,6 +25,10 @@ class TeamResource extends Resource {
     protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function form(Schema $schema): Schema {
+        return TeamForm::configure($schema);
+    }
 
     public static function table(Table $table): Table {
         return TeamsTable::configure($table);
@@ -40,6 +47,7 @@ class TeamResource extends Resource {
     public static function getPages(): array {
         return [
             'index' => ListTeams::route('/'),
+            'edit' => EditTeam::route('/{record}/edit'),
         ];
     }
 }
