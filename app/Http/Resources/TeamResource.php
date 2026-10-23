@@ -21,22 +21,14 @@ class TeamResource extends JsonApiResource {
      */
     public function toAttributes(Request $request): array {
         return [
-            'name' => $this->name,
-            'color' => $this->color,
-            'icon_url' => $this->imageUrl($this->resource->icon_url),
-            'avatar_url' => $this->imageUrl($this->resource->avatar_url),
-            'discord_role_id' => $this->discord_role_id,
-            'points' => $this->points,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'name' => $this->resource->name,
+            'color' => $this->resource->color,
+            'icon_url' => $this->resource->icon_public_url,
+            'avatar_url' => $this->resource->avatar_public_url,
+            'discord_role_id' => $this->resource->discord_role_id,
+            'points' => $this->resource->points,
+            'created_at' => $this->resource->created_at,
+            'updated_at' => $this->resource->updated_at,
         ];
-    }
-
-    private function imageUrl(?string $path): ?string {
-        if (blank($path)) {
-            return null;
-        }
-
-        return Storage::disk('images')->url($path);
     }
 }

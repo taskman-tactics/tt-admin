@@ -5,14 +5,34 @@ namespace App\Models;
 use App\Enums\PlayerRank;
 use App\Enums\PlayerType;
 use Database\Factories\TeamFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
 
 class Team extends Model {
     /** @use HasFactory<TeamFactory> */
     use HasFactory;
+
+    /**
+     * @return Attribute<string, never>
+     */
+    protected function iconPublicUrl(): Attribute {
+        return Attribute::make(
+            get: fn (): string => url(Storage::disk('public')->url($this->icon_url)),
+        );
+    }
+
+    /**
+     * @return Attribute<string, never>
+     */
+    protected function avatarPublicUrl(): Attribute {
+        return Attribute::make(
+            get: fn (): string => url(Storage::disk('public')->url($this->avatar_url)),
+        );
+    }
 
     /**
      * @return HasMany<Player, $this>

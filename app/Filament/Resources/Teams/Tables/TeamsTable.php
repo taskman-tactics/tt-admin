@@ -17,11 +17,9 @@ class TeamsTable {
             ->columns([
                 ImageColumn::make('icon_url')
                     ->label('Icon')
-                    ->disk('images')
                     ->circular(),
                 ImageColumn::make('avatar_url')
                     ->label('Avatar')
-                    ->disk('images')
                     ->circular(),
                 ColorColumn::make('color'),
                 TextColumn::make('name')

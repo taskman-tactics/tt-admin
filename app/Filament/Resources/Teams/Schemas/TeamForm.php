@@ -40,13 +40,11 @@ class TeamForm {
                         FileUpload::make('icon_url')
                             ->label('Icon')
                             ->image()
-                            ->disk('images')
                             ->directory('teams/icons')
                             ->nullable(),
                         FileUpload::make('avatar_url')
                             ->label('Avatar')
                             ->image()
-                            ->disk('images')
                             ->directory('teams/avatars')
                             ->nullable(),
                     ]),
