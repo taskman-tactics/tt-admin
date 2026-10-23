@@ -17,20 +17,20 @@ class Team extends Model {
     use HasFactory;
 
     /**
-     * @return Attribute<string, never>
+     * @return Attribute<?string, never>
      */
     protected function iconPublicUrl(): Attribute {
         return Attribute::make(
-            get: fn (): string => url(Storage::disk('public')->url($this->icon_url)),
+            get: fn (): ?string => $this->icon_url ? url(Storage::disk('public')->url($this->icon_url)) : null,
         );
     }
 
     /**
-     * @return Attribute<string, never>
+     * @return Attribute<?string, never>
      */
     protected function avatarPublicUrl(): Attribute {
         return Attribute::make(
-            get: fn (): string => url(Storage::disk('public')->url($this->avatar_url)),
+            get: fn (): ?string => $this->avatar_url ? url(Storage::disk('public')->url($this->avatar_url)) : null,
         );
     }
 
