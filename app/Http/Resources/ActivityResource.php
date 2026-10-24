@@ -13,6 +13,7 @@ class ActivityResource extends JsonApiResource {
     public $attributes = [
         'name',
         'kph',
+        'notes',
         'created_at',
         'updated_at',
     ];

@@ -27,6 +27,7 @@ class TaskResource extends JsonApiResource {
             'drop_rate' => fn () => $this->drop_rate,
             'strategy' => $this->strategy,
             'attack_roll' => $this->attack_roll,
+            'notes' => $this->notes,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

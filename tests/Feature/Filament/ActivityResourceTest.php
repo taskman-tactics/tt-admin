@@ -35,6 +35,7 @@ it('creates an activity', function () {
             'territory_id' => $territory->id,
             'name' => 'Mining',
             'kph' => 12,
+            'notes' => 'Bring a pickaxe.',
         ])
         ->call('create')
         ->assertHasNoFormErrors()
@@ -45,6 +46,7 @@ it('creates an activity', function () {
         'territory_id' => $territory->id,
         'name' => 'Mining',
         'kph' => 12,
+        'notes' => 'Bring a pickaxe.',
     ]);
 });
 
@@ -57,6 +59,7 @@ it('updates an activity', function () {
         ->fillForm([
             'name' => 'Woodcutting',
             'kph' => 30,
+            'notes' => 'Requires hatchet.',
         ])
         ->call('save')
         ->assertHasNoFormErrors()
@@ -67,6 +70,7 @@ it('updates an activity', function () {
         'territory_id' => $activity->territory_id,
         'name' => 'Woodcutting',
         'kph' => 30,
+        'notes' => 'Requires hatchet.',
     ]);
 });
 

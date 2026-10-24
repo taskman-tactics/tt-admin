@@ -47,6 +47,11 @@ class TasksRelationManager extends RelationManager {
                     )),
                 TextColumn::make('attack_roll')
                     ->toggleable(),
+                TextColumn::make('notes')
+                    ->limit(40)
+                    ->tooltip(fn (?string $state): ?string => $state)
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->searchable(),
             ])
             ->headerActions([
                 CreateAction::make()

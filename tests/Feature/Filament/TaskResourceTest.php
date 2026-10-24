@@ -55,6 +55,7 @@ it('creates a task', function () {
                 'denominator' => 8.5,
             ],
             'attack_roll' => 'slash',
+            'notes' => 'Watch for rockslides.',
         ])
         ->call('create')
         ->assertHasNoFormErrors()
@@ -69,6 +70,7 @@ it('creates a task', function () {
         'drop_rate_numerator' => 1,
         'drop_rate_denominator' => 8.5,
         'attack_roll' => 'slash',
+        'notes' => 'Watch for rockslides.',
     ]);
 });
 
@@ -107,6 +109,7 @@ it('updates a task', function () {
                 'denominator' => 2,
             ],
             'attack_roll' => 'stab',
+            'notes' => 'Best with dragon axe.',
         ])
         ->call('save')
         ->assertHasNoFormErrors()
@@ -121,6 +124,7 @@ it('updates a task', function () {
         'drop_rate_numerator' => 1,
         'drop_rate_denominator' => 2,
         'attack_roll' => 'stab',
+        'notes' => 'Best with dragon axe.',
     ]);
 });
 

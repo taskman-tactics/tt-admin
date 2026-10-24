@@ -7,6 +7,7 @@ use App\Enums\TaskStrategy;
 use App\Filament\Forms\Components\FractionInput;
 use App\Models\Task;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
@@ -71,6 +72,11 @@ class TaskForm {
                     ->options(TaskStrategy::class)
                     ->required()
                     ->default(TaskStrategy::Regular),
+                Textarea::make('notes')
+                    ->rows(3)
+                    ->nullable()
+                    ->columnSpanFull()
+                    ->helperText('Important additional information about this task.'),
             ]);
     }
 }

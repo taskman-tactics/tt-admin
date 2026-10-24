@@ -53,6 +53,11 @@ class TasksTable {
                     ->toggleable(),
                 TextColumn::make('strategy')
                     ->badge(),
+                TextColumn::make('notes')
+                    ->limit(40)
+                    ->tooltip(fn (?string $state): ?string => $state)
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->searchable(),
             ])
             ->filters([
                 SelectFilter::make('activity_id')

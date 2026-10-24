@@ -22,6 +22,11 @@ class ActivitiesTable {
                     ->label('KPH')
                     ->numeric(0)
                     ->sortable(),
+                TextColumn::make('notes')
+                    ->limit(40)
+                    ->tooltip(fn (?string $state): ?string => $state)
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->searchable(),
             ])
             ->filters([
                 SelectFilter::make('territory_id')

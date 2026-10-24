@@ -36,7 +36,7 @@ class ActivityResource extends Resource {
     }
 
     public static function getGloballySearchableAttributes(): array {
-        return ['name'];
+        return ['name', 'notes'];
     }
 
     public static function getRelations(): array {

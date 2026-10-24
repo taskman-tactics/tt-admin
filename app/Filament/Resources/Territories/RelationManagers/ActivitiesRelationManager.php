@@ -31,6 +31,11 @@ class ActivitiesRelationManager extends RelationManager {
                     ->label('KPH')
                     ->numeric(0)
                     ->sortable(),
+                TextColumn::make('notes')
+                    ->limit(40)
+                    ->tooltip(fn (?string $state): ?string => $state)
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->searchable(),
             ])
             ->headerActions([
                 CreateAction::make()

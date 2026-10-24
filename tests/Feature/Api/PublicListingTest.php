@@ -35,7 +35,11 @@ it('lists territories as a public json api collection', function () {
 });
 
 it('lists activities as a public json api collection', function () {
-    $activity = Activity::factory()->create(['name' => 'Goblin Raids', 'kph' => 42]);
+    $activity = Activity::factory()->create([
+        'name' => 'Goblin Raids',
+        'kph' => 42,
+        'notes' => 'East of Lumbridge.',
+    ]);
 
     $this->getJson('/api/activities')
         ->assertOk()
@@ -43,7 +47,8 @@ it('lists activities as a public json api collection', function () {
         ->assertJsonPath('data.0.type', 'activities')
         ->assertJsonPath('data.0.id', (string) $activity->id)
         ->assertJsonPath('data.0.attributes.name', 'Goblin Raids')
-        ->assertJsonPath('data.0.attributes.kph', 42);
+        ->assertJsonPath('data.0.attributes.kph', 42)
+        ->assertJsonPath('data.0.attributes.notes', 'East of Lumbridge.');
 });
 
 it('lists tasks as a public json api collection', function () {
@@ -51,6 +56,7 @@ it('lists tasks as a public json api collection', function () {
         'name' => 'Bronze Dagger',
         'drop_rate_numerator' => 1,
         'drop_rate_denominator' => 8,
+        'notes' => 'Common early drop.',
     ]);
 
     $this->getJson('/api/tasks')
@@ -59,7 +65,8 @@ it('lists tasks as a public json api collection', function () {
         ->assertJsonPath('data.0.type', 'tasks')
         ->assertJsonPath('data.0.id', (string) $task->id)
         ->assertJsonPath('data.0.attributes.name', 'Bronze Dagger')
-        ->assertJsonPath('data.0.attributes.drop_rate', 0.125);
+        ->assertJsonPath('data.0.attributes.drop_rate', 0.125)
+        ->assertJsonPath('data.0.attributes.notes', 'Common early drop.');
 });
 
 it('lists teams as a public json api collection', function () {

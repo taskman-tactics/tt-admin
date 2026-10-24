@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Activities\Schemas;
 
 use App\Models\Activity;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
@@ -45,6 +46,10 @@ class ActivityForm {
                     ->default(0)
                     ->required()
                     ->rules(['integer', 'min:0']),
+                Textarea::make('notes')
+                    ->rows(3)
+                    ->nullable()
+                    ->helperText('Important additional information about this activity.'),
             ]);
     }
 }

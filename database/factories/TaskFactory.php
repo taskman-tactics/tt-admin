@@ -24,6 +24,7 @@ class TaskFactory extends Factory {
             'drop_rate_numerator' => 1,
             'drop_rate_denominator' => 8.0,
             'attack_roll' => fake()->bothify('??##'),
+            'notes' => fake()->optional()->sentence(),
         ];
     }
 }
