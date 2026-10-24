@@ -63,7 +63,7 @@ it('lists tasks as a public json api collection', function () {
 });
 
 it('lists teams as a public json api collection', function () {
-    Storage::fake('images');
+    Storage::fake('public');
 
     $team = Team::factory()->withImages()->create(['name' => 'Blue Team', 'points' => 100]);
 
@@ -74,8 +74,8 @@ it('lists teams as a public json api collection', function () {
         ->assertJsonPath('data.0.id', (string) $team->id)
         ->assertJsonPath('data.0.attributes.name', 'Blue Team')
         ->assertJsonPath('data.0.attributes.points', 100)
-        ->assertJsonPath('data.0.attributes.icon_url', Storage::disk('images')->url($team->icon_url))
-        ->assertJsonPath('data.0.attributes.avatar_url', Storage::disk('images')->url($team->avatar_url));
+        ->assertJsonPath('data.0.attributes.icon_url', $team->icon_public_url)
+        ->assertJsonPath('data.0.attributes.avatar_url', $team->avatar_public_url);
 });
 
 it('lists players as a public json api collection', function () {

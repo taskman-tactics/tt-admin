@@ -62,7 +62,7 @@ it('shows the captain, lieutenant, and soldiers for each team', function () {
 });
 
 it('updates a team including icon and avatar uploads', function () {
-    Storage::fake('images');
+    Storage::fake('public');
 
     $team = Team::factory()->create([
         'name' => 'Blue Team',
@@ -92,8 +92,8 @@ it('updates a team including icon and avatar uploads', function () {
         ->and($team->icon_url)->not->toBeNull()
         ->and($team->avatar_url)->not->toBeNull();
 
-    Storage::disk('images')->assertExists($team->icon_url);
-    Storage::disk('images')->assertExists($team->avatar_url);
+    Storage::disk('public')->assertExists($team->icon_url);
+    Storage::disk('public')->assertExists($team->avatar_url);
 
     assertDatabaseHas(Team::class, [
         'id' => $team->id,
