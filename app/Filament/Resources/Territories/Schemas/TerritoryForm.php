@@ -52,6 +52,11 @@ class TerritoryForm {
                             ->helperText('Lowercase kebab-case. Stable when the name changes.')
                             ->mutateStateForValidationUsing(self::slugForCreate(...))
                             ->dehydrateStateUsing(self::slugForCreate(...)),
+                        TextInput::make('discord_channel_id')
+                            ->label('Discord channel ID')
+                            ->maxLength(255)
+                            ->nullable()
+                            ->unique(ignoreRecord: true),
                     ]),
                 Section::make('Hitpoints')
                     ->columnSpanFull()

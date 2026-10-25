@@ -12,18 +12,25 @@ use Illuminate\Support\Facades\Storage;
 uses(RefreshDatabase::class);
 
 it('lists regions as a public json api collection', function () {
-    $region = Region::factory()->create(['name' => 'Misthalin']);
+    $region = Region::factory()->create([
+        'name' => 'Misthalin',
+        'discord_section_id' => '111111111111111111',
+    ]);
 
     $this->getJson('/api/regions')
         ->assertOk()
         ->assertHeader('Content-Type', 'application/vnd.api+json')
         ->assertJsonPath('data.0.type', 'regions')
         ->assertJsonPath('data.0.id', (string) $region->id)
-        ->assertJsonPath('data.0.attributes.name', 'Misthalin');
+        ->assertJsonPath('data.0.attributes.name', 'Misthalin')
+        ->assertJsonPath('data.0.attributes.discord_section_id', '111111111111111111');
 });
 
 it('lists territories as a public json api collection', function () {
-    $territory = Territory::factory()->create(['name' => 'Lumbridge']);
+    $territory = Territory::factory()->create([
+        'name' => 'Lumbridge',
+        'discord_channel_id' => '222222222222222222',
+    ]);
 
     $this->getJson('/api/territories')
         ->assertOk()
@@ -31,7 +38,8 @@ it('lists territories as a public json api collection', function () {
         ->assertJsonPath('data.0.type', 'territories')
         ->assertJsonPath('data.0.id', (string) $territory->id)
         ->assertJsonPath('data.0.attributes.name', 'Lumbridge')
-        ->assertJsonPath('data.0.attributes.slug', $territory->slug);
+        ->assertJsonPath('data.0.attributes.slug', $territory->slug)
+        ->assertJsonPath('data.0.attributes.discord_channel_id', '222222222222222222');
 });
 
 it('lists activities as a public json api collection', function () {

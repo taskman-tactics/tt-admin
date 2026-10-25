@@ -12,6 +12,7 @@ class RegionResource extends JsonApiResource {
      */
     public $attributes = [
         'name',
+        'discord_section_id',
         'created_at',
         'updated_at',
     ];

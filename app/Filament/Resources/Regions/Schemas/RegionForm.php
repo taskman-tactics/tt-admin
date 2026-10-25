@@ -14,6 +14,11 @@ class RegionForm {
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
+                TextInput::make('discord_section_id')
+                    ->label('Discord section ID')
+                    ->maxLength(255)
+                    ->nullable()
+                    ->unique(ignoreRecord: true),
             ]);
     }
 }

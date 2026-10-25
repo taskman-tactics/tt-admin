@@ -36,7 +36,7 @@ class TerritoryResource extends Resource {
     }
 
     public static function getGloballySearchableAttributes(): array {
-        return ['name', 'slug'];
+        return ['name', 'slug', 'discord_channel_id'];
     }
 
     public static function getRelations(): array {

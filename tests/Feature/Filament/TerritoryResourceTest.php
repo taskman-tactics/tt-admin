@@ -32,7 +32,8 @@ it('lists territories', function () {
 
     livewire(ListTerritories::class)
         ->assertOk()
-        ->assertCanSeeTableRecords($territories);
+        ->assertCanSeeTableRecords($territories)
+        ->assertTableColumnExists('discord_channel_id');
 });
 
 it('creates a territory', function () {
@@ -43,6 +44,7 @@ it('creates a territory', function () {
             'region_id' => $region->id,
             'name' => 'Varrock',
             'slug' => 'varrock',
+            'discord_channel_id' => '123456789012345678',
             'base_hitpoints' => 100,
             'max_hitpoints' => 200,
         ])
@@ -55,6 +57,7 @@ it('creates a territory', function () {
         'region_id' => $region->id,
         'name' => 'Varrock',
         'slug' => 'varrock',
+        'discord_channel_id' => '123456789012345678',
         'base_hitpoints' => 100,
         'max_hitpoints' => 200,
         'current_hitpoints' => 100,
@@ -69,6 +72,7 @@ it('updates a territory', function () {
     ])
         ->fillForm([
             'name' => 'Lumbridge',
+            'discord_channel_id' => '987654321098765432',
             'base_hitpoints' => 50,
             'max_hitpoints' => 80,
             'current_hitpoints' => 40,
@@ -81,6 +85,7 @@ it('updates a territory', function () {
         'id' => $territory->id,
         'name' => 'Lumbridge',
         'slug' => $territory->slug,
+        'discord_channel_id' => '987654321098765432',
         'base_hitpoints' => 50,
         'max_hitpoints' => 80,
         'current_hitpoints' => 40,

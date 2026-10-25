@@ -23,13 +23,15 @@ it('lists regions', function () {
 
     livewire(ListRegions::class)
         ->assertOk()
-        ->assertCanSeeTableRecords($regions);
+        ->assertCanSeeTableRecords($regions)
+        ->assertTableColumnExists('discord_section_id');
 });
 
 it('creates a region', function () {
     livewire(CreateRegion::class)
         ->fillForm([
             'name' => 'Misthalin',
+            'discord_section_id' => '123456789012345678',
         ])
         ->call('create')
         ->assertHasNoFormErrors()
@@ -38,6 +40,7 @@ it('creates a region', function () {
 
     assertDatabaseHas(Region::class, [
         'name' => 'Misthalin',
+        'discord_section_id' => '123456789012345678',
     ]);
 });
 
@@ -49,6 +52,7 @@ it('updates a region', function () {
     ])
         ->fillForm([
             'name' => 'Kandarin',
+            'discord_section_id' => '987654321098765432',
         ])
         ->call('save')
         ->assertHasNoFormErrors()
@@ -57,6 +61,7 @@ it('updates a region', function () {
     assertDatabaseHas(Region::class, [
         'id' => $region->id,
         'name' => 'Kandarin',
+        'discord_section_id' => '987654321098765432',
     ]);
 });
 

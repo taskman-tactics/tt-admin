@@ -22,6 +22,7 @@ class TerritoryFactory extends Factory {
             'region_id' => Region::factory(),
             'name' => fake()->unique()->company(),
             'slug' => fn (array $attributes): string => Str::slug($attributes['name']).'-'.fake()->unique()->numerify('####'),
+            'discord_channel_id' => null,
             'base_hitpoints' => $baseHitpoints,
             'max_hitpoints' => $maxHitpoints,
             'current_hitpoints' => fake()->numberBetween(0, $maxHitpoints),

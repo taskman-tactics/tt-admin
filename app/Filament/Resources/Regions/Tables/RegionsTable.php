@@ -17,6 +17,10 @@ class RegionsTable {
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('discord_section_id')
+                    ->label('Discord section ID')
+                    ->searchable()
+                    ->toggleable(),
                 TextColumn::make('territories_count')
                     ->counts('territories')
                     ->label('Territories')

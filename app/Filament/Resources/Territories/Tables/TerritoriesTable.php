@@ -23,6 +23,10 @@ class TerritoriesTable {
                     ->searchable()
                     ->sortable()
                     ->toggleable(),
+                TextColumn::make('discord_channel_id')
+                    ->label('Discord channel ID')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('region.name')
                     ->label('Region')
                     ->searchable()

@@ -13,6 +13,7 @@ class TerritoryResource extends JsonApiResource {
     public $attributes = [
         'name',
         'slug',
+        'discord_channel_id',
         'base_hitpoints',
         'max_hitpoints',
         'current_hitpoints',

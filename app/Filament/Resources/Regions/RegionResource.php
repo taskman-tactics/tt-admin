@@ -36,7 +36,7 @@ class RegionResource extends Resource {
     }
 
     public static function getGloballySearchableAttributes(): array {
-        return ['name'];
+        return ['name', 'discord_section_id'];
     }
 
     public static function getRelations(): array {

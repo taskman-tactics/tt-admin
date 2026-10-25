@@ -30,6 +30,10 @@ class TerritoriesRelationManager extends RelationManager {
                 TextColumn::make('slug')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('discord_channel_id')
+                    ->label('Discord channel ID')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('current_hitpoints')
                     ->numeric(0)
                     ->sortable(),
