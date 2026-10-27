@@ -10,6 +10,8 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 class TerritoryForm {
@@ -117,6 +119,29 @@ class TerritoryForm {
                             ->seconds(false)
                             ->nullable()
                             ->requiredWith('captured_by_team_id'),
+                    ]),
+                Section::make('Adjacency')
+                    ->description('Borders are bidirectional: selecting a neighbor also marks this territory from their side.')
+                    ->columnSpanFull()
+                    ->schema([
+                        Select::make('adjacentTerritories')
+                            ->label('Adjacent territories')
+                            ->relationship(
+                                name: 'adjacentTerritories',
+                                titleAttribute: 'name',
+                                modifyQueryUsing: fn (Builder $query): Builder => $query->orderBy('name'),
+                                ignoreRecord: true,
+                            )
+                            ->multiple()
+                            ->searchable()
+                            ->preload()
+                            ->hiddenOn('create')
+                            ->saveRelationshipsUsing(function (Select $component): void {
+                                /** @var Territory $record */
+                                $record = $component->getRecord();
+
+                                $record->syncAdjacentTerritories(Arr::wrap($component->getState() ?? []));
+                            }),
                     ]),
             ]);
     }

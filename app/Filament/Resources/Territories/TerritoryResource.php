@@ -6,6 +6,7 @@ use App\Filament\Resources\Territories\Pages\CreateTerritory;
 use App\Filament\Resources\Territories\Pages\EditTerritory;
 use App\Filament\Resources\Territories\Pages\ListTerritories;
 use App\Filament\Resources\Territories\RelationManagers\ActivitiesRelationManager;
+use App\Filament\Resources\Territories\RelationManagers\AdjacentTerritoriesRelationManager;
 use App\Filament\Resources\Territories\Schemas\TerritoryForm;
 use App\Filament\Resources\Territories\Tables\TerritoriesTable;
 use App\Models\Territory;
@@ -41,6 +42,7 @@ class TerritoryResource extends Resource {
 
     public static function getRelations(): array {
         return [
+            AdjacentTerritoriesRelationManager::class,
             ActivitiesRelationManager::class,
         ];
     }

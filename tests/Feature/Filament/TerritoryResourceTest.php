@@ -33,7 +33,8 @@ it('lists territories', function () {
     livewire(ListTerritories::class)
         ->assertOk()
         ->assertCanSeeTableRecords($territories)
-        ->assertTableColumnExists('discord_channel_id');
+        ->assertTableColumnExists('discord_channel_id')
+        ->assertTableColumnExists('adjacent_territories_count');
 });
 
 it('creates a territory', function () {

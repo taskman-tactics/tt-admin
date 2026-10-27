@@ -31,6 +31,11 @@ class TerritoriesTable {
                     ->label('Region')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('adjacent_territories_count')
+                    ->counts('adjacentTerritories')
+                    ->label('Adjacent')
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('current_hitpoints')
                     ->label('Current Hitpoints')
                     ->numeric(0)

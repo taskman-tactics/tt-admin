@@ -31,5 +31,6 @@ class TerritoryResource extends JsonApiResource {
         'region',
         'capturedBy',
         'activities',
+        'adjacentTerritories',
     ];
 }

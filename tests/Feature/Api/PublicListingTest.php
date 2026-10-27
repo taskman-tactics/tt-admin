@@ -119,3 +119,16 @@ it('includes related resources when requested', function () {
         ->assertJsonPath('included.0.type', 'territories')
         ->assertJsonPath('included.0.attributes.name', 'Falador');
 });
+
+it('includes adjacent territories for a territory when requested', function () {
+    $lumbridge = Territory::factory()->create(['name' => 'Lumbridge']);
+    $draynor = Territory::factory()->create(['name' => 'Draynor']);
+    $lumbridge->attachAdjacent($draynor);
+
+    $this->getJson('/api/territories?include=adjacentTerritories')
+        ->assertOk()
+        ->assertJsonFragment([
+            'type' => 'territories',
+            'id' => (string) $draynor->id,
+        ]);
+});
