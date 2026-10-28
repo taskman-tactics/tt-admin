@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Regions\RelationManagers;
 
 use App\Filament\Resources\Territories\Schemas\TerritoryForm;
+use App\Filament\Resources\Territories\TerritoryResource;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -10,6 +11,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class TerritoriesRelationManager extends RelationManager {
     protected static string $relationship = 'territories';
@@ -23,6 +25,7 @@ class TerritoriesRelationManager extends RelationManager {
     public function table(Table $table): Table {
         return $table
             ->defaultSort('name')
+            ->recordUrl(fn (Model $record): string => TerritoryResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 TextColumn::make('name')
                     ->searchable()

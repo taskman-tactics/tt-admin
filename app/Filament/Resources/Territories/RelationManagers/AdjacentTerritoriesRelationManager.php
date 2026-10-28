@@ -30,6 +30,7 @@ class AdjacentTerritoriesRelationManager extends RelationManager {
     public function table(Table $table): Table {
         return $table
             ->defaultSort('name')
+            ->recordUrl(fn (Model $record): string => TerritoryResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 TextColumn::make('name')
                     ->searchable()

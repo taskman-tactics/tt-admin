@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Activities\RelationManagers;
 
 use App\Filament\Resources\Tasks\Schemas\TaskForm;
+use App\Filament\Resources\Tasks\TaskResource;
 use App\Models\Task;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -13,6 +14,7 @@ use Filament\Support\Enums\IconPosition;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Number;
 
 class TasksRelationManager extends RelationManager {
@@ -27,6 +29,7 @@ class TasksRelationManager extends RelationManager {
     public function table(Table $table): Table {
         return $table
             ->defaultSort('name')
+            ->recordUrl(fn (Model $record): string => TaskResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 TextColumn::make('name')
                     ->searchable()

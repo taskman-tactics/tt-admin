@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Territories\RelationManagers;
 
+use App\Filament\Resources\Activities\ActivityResource;
 use App\Filament\Resources\Activities\Schemas\ActivityForm;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -10,6 +11,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class ActivitiesRelationManager extends RelationManager {
     protected static string $relationship = 'activities';
@@ -23,6 +25,7 @@ class ActivitiesRelationManager extends RelationManager {
     public function table(Table $table): Table {
         return $table
             ->defaultSort('name')
+            ->recordUrl(fn (Model $record): string => ActivityResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 TextColumn::make('name')
                     ->searchable()
