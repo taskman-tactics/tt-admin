@@ -18,7 +18,7 @@ use UnitEnum;
 class DinkResource extends Resource {
     protected static ?string $model = Dink::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Dinks';
+    protected static string|UnitEnum|null $navigationGroup = 'Moderation';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
