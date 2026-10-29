@@ -2,6 +2,7 @@
 
 use App\Enums\DropTable;
 use App\Enums\TaskStrategy;
+use App\Filament\Resources\Regions\RegionResource;
 use App\Filament\Resources\Territories\Export\TerritoryMtsExporter;
 use App\Filament\Resources\Territories\Pages\CreateTerritory;
 use App\Filament\Resources\Territories\Pages\EditTerritory;
@@ -35,6 +36,32 @@ it('lists territories', function () {
         ->assertCanSeeTableRecords($territories)
         ->assertTableColumnExists('discord_channel_id')
         ->assertTableColumnExists('adjacent_territories_count');
+});
+
+it('links the region column to the region edit page', function () {
+    $territory = Territory::factory()->create();
+    $regionUrl = RegionResource::getUrl('edit', ['record' => $territory->region]);
+
+    livewire(ListTerritories::class)
+        ->assertOk()
+        ->assertSee($regionUrl, escape: false);
+});
+
+it('includes the region in edit breadcrumbs', function () {
+    $territory = Territory::factory()->create();
+    $region = $territory->region;
+    $regionUrl = RegionResource::getUrl('edit', ['record' => $region]);
+
+    $component = livewire(EditTerritory::class, [
+        'record' => $territory->id,
+    ]);
+
+    $component->assertOk();
+
+    $breadcrumbs = $component->instance()->getBreadcrumbs();
+
+    expect($breadcrumbs)->toHaveKey($regionUrl)
+        ->and($breadcrumbs[$regionUrl])->toBe($region->name);
 });
 
 it('creates a territory', function () {

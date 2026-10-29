@@ -2,9 +2,12 @@
 
 use App\Enums\DropTable;
 use App\Enums\TaskStrategy;
+use App\Filament\Resources\Activities\ActivityResource;
+use App\Filament\Resources\Regions\RegionResource;
 use App\Filament\Resources\Tasks\Pages\CreateTask;
 use App\Filament\Resources\Tasks\Pages\EditTask;
 use App\Filament\Resources\Tasks\Pages\ListTasks;
+use App\Filament\Resources\Territories\TerritoryResource;
 use App\Models\Activity;
 use App\Models\Admin;
 use App\Models\Task;
@@ -27,6 +30,40 @@ it('lists tasks', function () {
     livewire(ListTasks::class)
         ->assertOk()
         ->assertCanSeeTableRecords($tasks);
+});
+
+it('links the activity column to the activity edit page', function () {
+    $task = Task::factory()->create();
+    $activityUrl = ActivityResource::getUrl('edit', ['record' => $task->activity]);
+
+    livewire(ListTasks::class)
+        ->assertOk()
+        ->assertSee($activityUrl, escape: false);
+});
+
+it('includes ancestors in edit breadcrumbs', function () {
+    $task = Task::factory()->create();
+    $activity = $task->activity;
+    $territory = $activity->territory;
+    $region = $territory->region;
+    $regionUrl = RegionResource::getUrl('edit', ['record' => $region]);
+    $territoryUrl = TerritoryResource::getUrl('edit', ['record' => $territory]);
+    $activityUrl = ActivityResource::getUrl('edit', ['record' => $activity]);
+
+    $component = livewire(EditTask::class, [
+        'record' => $task->id,
+    ]);
+
+    $component->assertOk();
+
+    $breadcrumbs = $component->instance()->getBreadcrumbs();
+
+    expect($breadcrumbs)->toHaveKey($regionUrl)
+        ->and($breadcrumbs[$regionUrl])->toBe($region->name)
+        ->and($breadcrumbs)->toHaveKey($territoryUrl)
+        ->and($breadcrumbs[$territoryUrl])->toBe($territory->name)
+        ->and($breadcrumbs)->toHaveKey($activityUrl)
+        ->and($breadcrumbs[$activityUrl])->toBe($activity->name);
 });
 
 it('displays drop rate as a fraction', function () {

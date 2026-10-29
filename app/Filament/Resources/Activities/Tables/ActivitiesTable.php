@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Activities\Tables;
 
+use App\Filament\Resources\Territories\TerritoryResource;
+use App\Models\Activity;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -16,6 +18,9 @@ class ActivitiesTable {
                     ->sortable(),
                 TextColumn::make('territory.name')
                     ->label('Territory')
+                    ->url(fn (Activity $record): ?string => $record->territory
+                        ? TerritoryResource::getUrl('edit', ['record' => $record->territory])
+                        : null)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('kph')

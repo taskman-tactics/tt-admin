@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Territories\Tables;
 
+use App\Filament\Resources\Regions\RegionResource;
 use App\Filament\Resources\Territories\Actions\ExportTerritoriesZipBulkAction;
 use App\Filament\Resources\Territories\Actions\ExportTerritoryAction;
+use App\Models\Territory;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -29,6 +31,9 @@ class TerritoriesTable {
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('region.name')
                     ->label('Region')
+                    ->url(fn (Territory $record): ?string => $record->region
+                        ? RegionResource::getUrl('edit', ['record' => $record->region])
+                        : null)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('adjacent_territories_count')

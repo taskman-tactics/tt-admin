@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Tasks\Tables;
 
 use App\Enums\DropTable;
 use App\Enums\TaskStrategy;
+use App\Filament\Resources\Activities\ActivityResource;
 use App\Models\Task;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -27,6 +28,9 @@ class TasksTable {
                     ->sortable(),
                 TextColumn::make('activity.name')
                     ->label('Activity')
+                    ->url(fn (Task $record): ?string => $record->activity
+                        ? ActivityResource::getUrl('edit', ['record' => $record->activity])
+                        : null)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('drop_table')
