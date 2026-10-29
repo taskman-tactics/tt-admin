@@ -22,6 +22,10 @@ class ModifiersTable {
                     ->tooltip(fn (?string $state): ?string => $state)
                     ->searchable()
                     ->toggleable(),
+                TextColumn::make('additional_roll')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('submissions_count')
                     ->counts('submissions')
                     ->label('Submissions')

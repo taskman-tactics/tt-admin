@@ -19,6 +19,9 @@ class ModifierForm {
                     ->rows(3)
                     ->nullable()
                     ->columnSpanFull(),
+                TextInput::make('additional_roll')
+                    ->nullable()
+                    ->maxLength(255),
             ]);
     }
 }

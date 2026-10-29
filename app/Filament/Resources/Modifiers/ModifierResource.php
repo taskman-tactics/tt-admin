@@ -35,7 +35,7 @@ class ModifierResource extends Resource {
     }
 
     public static function getGloballySearchableAttributes(): array {
-        return ['label', 'description'];
+        return ['label', 'description', 'additional_roll'];
     }
 
     public static function getPages(): array {

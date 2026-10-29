@@ -31,6 +31,7 @@ it('creates a modifier', function () {
         ->fillForm([
             'label' => 'Double XP',
             'description' => 'Awards double experience for the task.',
+            'additional_roll' => '1d20',
         ])
         ->call('create')
         ->assertHasNoFormErrors()
@@ -40,6 +41,7 @@ it('creates a modifier', function () {
     assertDatabaseHas(Modifier::class, [
         'label' => 'Double XP',
         'description' => 'Awards double experience for the task.',
+        'additional_roll' => '1d20',
     ]);
 });
 
@@ -52,6 +54,7 @@ it('updates a modifier', function () {
         ->fillForm([
             'label' => 'Elite',
             'description' => 'Completed under elite restrictions.',
+            'additional_roll' => '2d6',
         ])
         ->call('save')
         ->assertHasNoFormErrors()
@@ -61,6 +64,7 @@ it('updates a modifier', function () {
         'id' => $modifier->id,
         'label' => 'Elite',
         'description' => 'Completed under elite restrictions.',
+        'additional_roll' => '2d6',
     ]);
 });
 
