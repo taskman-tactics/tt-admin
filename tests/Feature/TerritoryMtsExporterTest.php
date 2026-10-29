@@ -21,7 +21,7 @@ it('exports a territory as tooling-compatible mts', function () {
     $activity = Activity::factory()->create([
         'territory_id' => $territory->id,
         'name' => 'Araxxor',
-        'kph' => 38,
+        'kph' => 38.5,
     ]);
 
     Task::factory()->create([
@@ -52,7 +52,7 @@ it('exports a territory as tooling-compatible mts', function () {
         ->and($mts)->toContain('baseDefence: 8,')
         ->and($mts)->toContain('maxDefence: 12,')
         ->and($mts)->toContain('araxxor: {')
-        ->and($mts)->toContain('kph: 38,')
+        ->and($mts)->toContain('kph: 38.5,')
         ->and($mts)->toContain('araxyteFang: {')
         ->and($mts)->toContain('dropRate: 1 / 600,')
         ->and($mts)->toContain("attacks: ['2d6'],")

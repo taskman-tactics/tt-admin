@@ -36,7 +36,7 @@ it('creates an activity', function () {
     setFilamentFormState($page, [
         'territory_id' => $territory->id,
         'name' => 'Mining',
-        'kph' => 12,
+        'kph' => 12.5,
     ]);
 
     $page->click('button.fi-btn.fi-color-primary[type="submit"]')
@@ -45,7 +45,7 @@ it('creates an activity', function () {
     assertDatabaseHas(Activity::class, [
         'territory_id' => $territory->id,
         'name' => 'Mining',
-        'kph' => 12,
+        'kph' => 12.5,
     ]);
 });
 
@@ -59,7 +59,7 @@ it('updates an activity', function () {
 
     setFilamentFormState($page, [
         'name' => 'Woodcutting',
-        'kph' => 30,
+        'kph' => 30.25,
     ]);
 
     $page->click('Save changes')
@@ -69,7 +69,7 @@ it('updates an activity', function () {
         'id' => $activity->id,
         'territory_id' => $activity->territory_id,
         'name' => 'Woodcutting',
-        'kph' => 30,
+        'kph' => 30.25,
     ]);
 });
 

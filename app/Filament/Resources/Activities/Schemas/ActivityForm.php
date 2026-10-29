@@ -41,11 +41,11 @@ class ActivityForm {
                     ),
                 TextInput::make('kph')
                     ->label('KPH')
-                    ->integer()
+                    ->numeric()
                     ->minValue(0)
                     ->default(0)
                     ->required()
-                    ->rules(['integer', 'min:0']),
+                    ->rules(['numeric', 'min:0']),
                 Textarea::make('notes')
                     ->rows(3)
                     ->nullable()

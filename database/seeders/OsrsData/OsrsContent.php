@@ -21,7 +21,7 @@ use RuntimeException;
  *     drop_table: string,
  *     strategy: string
  * }
- * @phpstan-type ActivitySeed array{kph: int, tasks: array<string, TaskSeed>}
+ * @phpstan-type ActivitySeed array{kph: float|int, tasks: array<string, TaskSeed>}
  * @phpstan-type TerritorySeed array{
  *     base_hitpoints: int,
  *     max_hitpoints: int,

@@ -32,7 +32,7 @@ class ActivitiesRelationManager extends RelationManager {
                     ->sortable(),
                 TextColumn::make('kph')
                     ->label('KPH')
-                    ->numeric(0)
+                    ->numeric()
                     ->sortable(),
                 TextColumn::make('notes')
                     ->limit(40)

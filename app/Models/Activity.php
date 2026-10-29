@@ -13,6 +13,15 @@ class Activity extends Model {
     use HasFactory;
 
     /**
+     * @return array<string, string>
+     */
+    protected function casts(): array {
+        return [
+            'kph' => 'float',
+        ];
+    }
+
+    /**
      * @return BelongsTo<Territory, $this>
      */
     public function territory(): BelongsTo {

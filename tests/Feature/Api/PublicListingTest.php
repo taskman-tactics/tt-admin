@@ -45,7 +45,7 @@ it('lists territories as a public json api collection', function () {
 it('lists activities as a public json api collection', function () {
     $activity = Activity::factory()->create([
         'name' => 'Goblin Raids',
-        'kph' => 42,
+        'kph' => 42.5,
         'notes' => 'East of Lumbridge.',
     ]);
 
@@ -55,7 +55,7 @@ it('lists activities as a public json api collection', function () {
         ->assertJsonPath('data.0.type', 'activities')
         ->assertJsonPath('data.0.id', (string) $activity->id)
         ->assertJsonPath('data.0.attributes.name', 'Goblin Raids')
-        ->assertJsonPath('data.0.attributes.kph', 42)
+        ->assertJsonPath('data.0.attributes.kph', 42.5)
         ->assertJsonPath('data.0.attributes.notes', 'East of Lumbridge.');
 });
 

@@ -17,7 +17,7 @@ class ActivityFactory extends Factory {
         return [
             'territory_id' => Territory::factory(),
             'name' => fake()->unique()->company(),
-            'kph' => fake()->numberBetween(0, 500),
+            'kph' => fake()->randomFloat(2, 0, 500),
             'notes' => fake()->optional()->sentence(),
         ];
     }

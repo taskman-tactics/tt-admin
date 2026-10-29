@@ -40,7 +40,7 @@ it('seeds OSRS regions, territories, activities, and tasks from the catalogue', 
         ->first();
 
     expect($activity)->not->toBeNull()
-        ->and($activity->kph)->toBe(20);
+        ->and($activity->kph)->toBe(20.0);
 
     $weapon = Task::query()
         ->where('activity_id', $activity->id)

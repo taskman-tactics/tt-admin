@@ -66,7 +66,7 @@ it('creates an activity', function () {
         ->fillForm([
             'territory_id' => $territory->id,
             'name' => 'Mining',
-            'kph' => 12,
+            'kph' => 12.5,
             'notes' => 'Bring a pickaxe.',
         ])
         ->call('create')
@@ -77,7 +77,7 @@ it('creates an activity', function () {
     assertDatabaseHas(Activity::class, [
         'territory_id' => $territory->id,
         'name' => 'Mining',
-        'kph' => 12,
+        'kph' => 12.5,
         'notes' => 'Bring a pickaxe.',
     ]);
 });
@@ -90,7 +90,7 @@ it('updates an activity', function () {
     ])
         ->fillForm([
             'name' => 'Woodcutting',
-            'kph' => 30,
+            'kph' => 30.25,
             'notes' => 'Requires hatchet.',
         ])
         ->call('save')
@@ -101,7 +101,7 @@ it('updates an activity', function () {
         'id' => $activity->id,
         'territory_id' => $activity->territory_id,
         'name' => 'Woodcutting',
-        'kph' => 30,
+        'kph' => 30.25,
         'notes' => 'Requires hatchet.',
     ]);
 });

@@ -47,7 +47,7 @@ final class TerritoryMtsExporter {
         $key = self::objectKey($activity->name);
         $lines = [
             "\t\t{$key}: {",
-            "\t\t\tkph: {$activity->kph},",
+            "\t\t\tkph: ".self::formatNumber($activity->kph).',',
             "\t\t\ttasks: {",
         ];
 
