@@ -39,6 +39,13 @@ class Admin extends Authenticatable implements FilamentUser, HasAvatar {
         return $this->hasMany(Submission::class, 'approved_by');
     }
 
+    /**
+     * @return HasMany<TaskerSubmission, $this>
+     */
+    public function approvedTaskerSubmissions(): HasMany {
+        return $this->hasMany(TaskerSubmission::class, 'approved_by');
+    }
+
     public function initials(): string {
         $initials = Str::initials($this->name, true);
 

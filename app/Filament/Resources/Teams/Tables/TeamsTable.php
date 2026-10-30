@@ -28,6 +28,15 @@ class TeamsTable {
                 TextColumn::make('points')
                     ->numeric(0)
                     ->sortable(),
+                TextColumn::make('troops')
+                    ->numeric(0)
+                    ->sortable(),
+                TextColumn::make('discord_section_id')
+                    ->label('Discord section')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('tasker_submissions_discord_channel_id')
+                    ->label('Tasker submissions channel')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 UserColumn::make('captain')
                     ->label('Captain')
                     ->description(fn (?Player $user): string => $user?->type->getLabel() ?? ''),

@@ -28,7 +28,19 @@ class TeamForm {
                             ->required()
                             ->maxLength(255)
                             ->unique(ignoreRecord: true),
+                        TextInput::make('discord_section_id')
+                            ->label('Discord section ID')
+                            ->maxLength(255)
+                            ->nullable(),
+                        TextInput::make('tasker_submissions_discord_channel_id')
+                            ->label('Tasker submissions channel ID')
+                            ->maxLength(255)
+                            ->nullable(),
                         TextInput::make('points')
+                            ->integer()
+                            ->minValue(0)
+                            ->required(),
+                        TextInput::make('troops')
                             ->integer()
                             ->minValue(0)
                             ->required(),
