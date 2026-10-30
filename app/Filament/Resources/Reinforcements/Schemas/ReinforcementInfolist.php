@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Reinforcements\Schemas;
 
-use App\Filament\Resources\Players\PlayerResource;
 use App\Filament\Resources\Teams\TeamResource;
 use App\Filament\Resources\Territories\TerritoryResource;
 use App\Models\Reinforcement;
@@ -29,10 +28,7 @@ class ReinforcementInfolist {
                 TextEntry::make('size'),
                 TextEntry::make('troops'),
                 TextEntry::make('dispatchedBy.name')
-                    ->label('Dispatched by')
-                    ->url(fn (Reinforcement $record): ?string => $record->dispatchedBy
-                        ? PlayerResource::getUrl('edit', ['record' => $record->dispatchedBy])
-                        : null),
+                    ->label('Dispatched by'),
                 TextEntry::make('arrives_at')
                     ->dateTime(),
                 TextEntry::make('created_at')

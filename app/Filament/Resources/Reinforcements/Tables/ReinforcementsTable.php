@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Reinforcements\Tables;
 
-use App\Filament\Resources\Players\PlayerResource;
 use App\Filament\Resources\Teams\TeamResource;
 use App\Filament\Resources\Territories\TerritoryResource;
 use App\Models\Reinforcement;
@@ -38,9 +37,6 @@ class ReinforcementsTable {
                     ->sortable(),
                 TextColumn::make('dispatchedBy.name')
                     ->label('Dispatched by')
-                    ->url(fn (Reinforcement $record): ?string => $record->dispatchedBy
-                        ? PlayerResource::getUrl('edit', ['record' => $record->dispatchedBy])
-                        : null)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('arrives_at')
