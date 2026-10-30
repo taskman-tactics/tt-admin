@@ -32,7 +32,11 @@ class PlayersTable {
                 TextColumn::make('discord_id')
                     ->searchable()
                     ->toggleable(),
+                TextColumn::make('bank_screenshots_discord_thread_id')
+                    ->label('Bank screenshots thread')
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+
             ->filters([
                 SelectFilter::make('type')
                     ->options(PlayerType::class),

@@ -36,7 +36,12 @@ class TeamForm {
                             ->label('Tasker submissions channel ID')
                             ->maxLength(255)
                             ->nullable(),
+                        TextInput::make('bank_screenshots_discord_channel_id')
+                            ->label('Bank screenshots channel ID')
+                            ->maxLength(255)
+                            ->nullable(),
                         TextInput::make('points')
+
                             ->integer()
                             ->minValue(0)
                             ->required(),

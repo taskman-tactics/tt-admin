@@ -37,7 +37,11 @@ class TeamsTable {
                 TextColumn::make('tasker_submissions_discord_channel_id')
                     ->label('Tasker submissions channel')
                     ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('bank_screenshots_discord_channel_id')
+                    ->label('Bank screenshots channel')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 UserColumn::make('captain')
+
                     ->label('Captain')
                     ->description(fn (?Player $user): string => $user?->type->getLabel() ?? ''),
                 UserColumn::make('lieutenant')
