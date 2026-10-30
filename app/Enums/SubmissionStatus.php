@@ -9,6 +9,7 @@ enum SubmissionStatus: string implements HasColor, HasLabel {
     case Pending = 'pending';
     case Approved = 'approved';
     case Rejected = 'rejected';
+    case Failed = 'failed';
 
     public function getLabel(): string {
         return $this->name;
@@ -19,6 +20,7 @@ enum SubmissionStatus: string implements HasColor, HasLabel {
             self::Pending => 'warning',
             self::Approved => 'success',
             self::Rejected => 'danger',
+            self::Failed => 'gray',
         };
     }
 
@@ -27,6 +29,7 @@ enum SubmissionStatus: string implements HasColor, HasLabel {
             self::Pending => '🟡',
             self::Approved => '✅',
             self::Rejected => '❌',
+            self::Failed => '⚠️',
         };
     }
 }
