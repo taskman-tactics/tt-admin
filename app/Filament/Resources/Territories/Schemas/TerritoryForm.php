@@ -119,6 +119,13 @@ class TerritoryForm {
                             ->seconds(false)
                             ->nullable()
                             ->requiredWith('captured_by_team_id'),
+                        DateTimePicker::make('last_awarded_points_at')
+                            ->label('Last awarded points at')
+                            ->seconds(false)
+                            ->nullable()
+                            ->readOnly()
+                            ->saved(false)
+                            ->hiddenOn('create'),
                     ]),
                 Section::make('Adjacency')
                     ->description('Borders are bidirectional: selecting a neighbor also marks this territory from their side.')

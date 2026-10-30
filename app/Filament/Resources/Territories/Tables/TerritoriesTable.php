@@ -54,6 +54,12 @@ class TerritoriesTable {
                     ->dateTimeTooltip()
                     ->sortable()
                     ->toggleable(),
+                TextColumn::make('last_awarded_points_at')
+                    ->label('Last points award')
+                    ->since()
+                    ->dateTimeTooltip()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('region_id')
