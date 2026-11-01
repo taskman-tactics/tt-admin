@@ -60,6 +60,12 @@ class TerritoriesTable {
                     ->dateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('last_reinforcement_tick_processed_at')
+                    ->label('Last reinforcement tick')
+                    ->since()
+                    ->dateTimeTooltip()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('region_id')

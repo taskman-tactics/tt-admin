@@ -26,6 +26,7 @@ class TerritoryFactory extends Factory {
             'base_hitpoints' => $baseHitpoints,
             'max_hitpoints' => $maxHitpoints,
             'current_hitpoints' => fake()->numberBetween(0, $maxHitpoints),
+            'last_reinforcement_tick_processed_at' => null,
         ];
     }
 }
