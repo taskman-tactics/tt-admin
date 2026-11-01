@@ -31,6 +31,15 @@ it('lists reinforcements with a dispatcher', function () {
         ->assertCanSeeTableRecords($reinforcements);
 });
 
+it('links each table row to the reinforcement edit page', function () {
+    $reinforcement = Reinforcement::factory()->create();
+    $editUrl = ReinforcementResource::getUrl('edit', ['record' => $reinforcement]);
+
+    livewire(ListReinforcements::class)
+        ->assertOk()
+        ->assertSee($editUrl, escape: false);
+});
+
 it('views a reinforcement with a dispatcher', function () {
     $reinforcement = Reinforcement::factory()->create();
 
