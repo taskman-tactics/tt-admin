@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Reinforcements\Tables;
 use App\Filament\Resources\Teams\TeamResource;
 use App\Filament\Resources\Territories\TerritoryResource;
 use App\Models\Reinforcement;
+use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -49,6 +50,7 @@ class ReinforcementsTable {
             ])
             ->recordActions([
                 ViewAction::make(),
+                EditAction::make(),
             ]);
     }
 }

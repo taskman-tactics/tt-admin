@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Reinforcements;
 
+use App\Filament\Resources\Reinforcements\Pages\EditReinforcement;
 use App\Filament\Resources\Reinforcements\Pages\ListReinforcements;
 use App\Filament\Resources\Reinforcements\Pages\ViewReinforcement;
+use App\Filament\Resources\Reinforcements\Schemas\ReinforcementForm;
 use App\Filament\Resources\Reinforcements\Schemas\ReinforcementInfolist;
 use App\Filament\Resources\Reinforcements\Tables\ReinforcementsTable;
 use App\Models\Reinforcement;
@@ -26,6 +28,10 @@ class ReinforcementResource extends Resource {
 
     protected static ?string $recordTitleAttribute = 'id';
 
+    public static function form(Schema $schema): Schema {
+        return ReinforcementForm::configure($schema);
+    }
+
     public static function infolist(Schema $schema): Schema {
         return ReinforcementInfolist::configure($schema);
     }
@@ -38,11 +44,11 @@ class ReinforcementResource extends Resource {
         return false;
     }
 
-    public static function canEdit(Model $record): bool {
+    public static function canDelete(Model $record): bool {
         return false;
     }
 
-    public static function canDelete(Model $record): bool {
+    public static function canDeleteAny(): bool {
         return false;
     }
 
@@ -50,6 +56,7 @@ class ReinforcementResource extends Resource {
         return [
             'index' => ListReinforcements::route('/'),
             'view' => ViewReinforcement::route('/{record}'),
+            'edit' => EditReinforcement::route('/{record}/edit'),
         ];
     }
 }
