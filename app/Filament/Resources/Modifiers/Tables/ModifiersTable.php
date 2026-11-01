@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -24,6 +25,15 @@ class ModifiersTable {
                     ->toggleable(),
                 TextColumn::make('additional_roll')
                     ->searchable()
+                    ->sortable()
+                    ->toggleable(),
+                TextColumn::make('troops_cost')
+                    ->label('Troops cost')
+                    ->sortable()
+                    ->toggleable(),
+                IconColumn::make('impacts_minimum')
+                    ->label('Impacts minimum')
+                    ->boolean()
                     ->sortable()
                     ->toggleable(),
                 TextColumn::make('submissions_count')
