@@ -88,9 +88,23 @@ it('lists teams as a public json api collection', function () {
         ->assertJsonPath('data.0.type', 'teams')
         ->assertJsonPath('data.0.id', (string) $team->id)
         ->assertJsonPath('data.0.attributes.name', 'Blue Team')
-        ->assertJsonPath('data.0.attributes.points', 100)
+        ->assertJsonMissingPath('data.0.attributes.points')
         ->assertJsonPath('data.0.attributes.icon_url', $team->icon_public_url)
         ->assertJsonPath('data.0.attributes.avatar_url', $team->avatar_public_url);
+});
+
+it('omits points from included teams', function () {
+    Storage::fake('public');
+
+    $team = Team::factory()->withImages()->create(['name' => 'Blue Team', 'points' => 100]);
+    $player = Player::factory()->create(['name' => 'Zezima', 'team_id' => $team->id]);
+
+    $this->getJson('/api/players?include=team')
+        ->assertOk()
+        ->assertJsonPath('data.0.id', (string) $player->id)
+        ->assertJsonPath('included.0.type', 'teams')
+        ->assertJsonPath('included.0.id', (string) $team->id)
+        ->assertJsonMissingPath('included.0.attributes.points');
 });
 
 it('lists players as a public json api collection', function () {
