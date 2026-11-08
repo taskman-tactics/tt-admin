@@ -10,6 +10,7 @@ it('exposes scramble openapi documentation for the public api', function () {
 
     expect($paths)->toContain(
         '/activities',
+        '/game-events',
         '/players',
         '/regions',
         '/tasks',

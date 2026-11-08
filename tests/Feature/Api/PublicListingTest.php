@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Activity;
+use App\Models\GameEvent;
 use App\Models\Player;
 use App\Models\Region;
 use App\Models\Task;
@@ -118,6 +119,43 @@ it('lists players as a public json api collection', function () {
         ->assertJsonPath('data.0.attributes.name', 'Zezima')
         ->assertJsonPath('data.0.attributes.type', $player->type->value)
         ->assertJsonPath('data.0.attributes.rank', $player->rank->value);
+});
+
+it('lists only territory captured game events', function () {
+    $team = Team::factory()->create();
+    $territory = Territory::factory()->create();
+    $capture = GameEvent::factory()->territoryCaptured($team, $territory)->create();
+    GameEvent::factory()->create(['event' => 'App\\Game\\Events\\PointsAwarded']);
+    GameEvent::factory()->create(['event' => 'App\\Game\\Events\\SubmissionApproved']);
+
+    $this->getJson('/api/game-events')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/vnd.api+json')
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.type', 'game_events')
+        ->assertJsonPath('data.0.id', (string) $capture->id)
+        ->assertJsonPath('data.0.attributes.event', GameEvent::TERRITORY_CAPTURED);
+});
+
+it('exposes only public team and territory attributes on game event payloads', function () {
+    Storage::fake('public');
+
+    $team = Team::factory()->withImages()->create(['name' => 'Blue Team', 'points' => 100, 'troops' => 40]);
+    $territory = Territory::factory()->create(['name' => 'Lumbridge']);
+    GameEvent::factory()->territoryCaptured($team, $territory)->create();
+
+    $response = $this->getJson('/api/game-events')->assertOk();
+
+    expect($response->json('data.0.attributes.payload'))->toHaveKeys(['team', 'territory'])->toHaveCount(2)
+        ->and($response->json('data.0.attributes.payload.team'))->not->toHaveKeys(['points', 'troops', 'discord_section_id']);
+
+    $response
+        ->assertJsonPath('data.0.attributes.payload.team.id', (string) $team->id)
+        ->assertJsonPath('data.0.attributes.payload.team.name', 'Blue Team')
+        ->assertJsonPath('data.0.attributes.payload.team.icon_url', $team->icon_public_url)
+        ->assertJsonPath('data.0.attributes.payload.territory.id', (string) $territory->id)
+        ->assertJsonPath('data.0.attributes.payload.territory.name', 'Lumbridge')
+        ->assertJsonPath('data.0.attributes.payload.territory.slug', $territory->slug);
 });
 
 it('includes related resources when requested', function () {

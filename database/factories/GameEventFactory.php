@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\GameEvent;
+use App\Models\Team;
+use App\Models\Territory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -27,5 +29,21 @@ class GameEventFactory extends Factory {
             ],
             'created_at' => now(),
         ];
+    }
+
+    /**
+     * A territory capture with full model snapshots, as persisted by the game bot.
+     */
+    public function territoryCaptured(Team $team, Territory $territory): static {
+        return $this->state(fn (): array => [
+            'event' => GameEvent::TERRITORY_CAPTURED,
+            'payload' => [
+                'territory' => $territory->toArray(),
+                'team' => $team->toArray(),
+                'defenceBefore' => 5,
+                'pointsAwarded' => 25,
+                'previousTeam' => null,
+            ],
+        ]);
     }
 }
