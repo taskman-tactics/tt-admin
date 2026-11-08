@@ -137,17 +137,19 @@ it('lists only territory captured game events', function () {
         ->assertJsonPath('data.0.attributes.event', GameEvent::TERRITORY_CAPTURED);
 });
 
-it('exposes only public team and territory attributes on game event payloads', function () {
+it('exposes only public team, territory and previous team attributes on game event payloads', function () {
     Storage::fake('public');
 
     $team = Team::factory()->withImages()->create(['name' => 'Blue Team', 'points' => 100, 'troops' => 40]);
+    $previousTeam = Team::factory()->create(['name' => 'Red Team', 'points' => 60, 'troops' => 10]);
     $territory = Territory::factory()->create(['name' => 'Lumbridge']);
-    GameEvent::factory()->territoryCaptured($team, $territory)->create();
+    GameEvent::factory()->territoryCaptured($team, $territory, $previousTeam)->create();
 
     $response = $this->getJson('/api/game-events')->assertOk();
 
-    expect($response->json('data.0.attributes.payload'))->toHaveKeys(['team', 'territory'])->toHaveCount(2)
-        ->and($response->json('data.0.attributes.payload.team'))->not->toHaveKeys(['points', 'troops', 'discord_section_id']);
+    expect($response->json('data.0.attributes.payload'))->toHaveKeys(['team', 'territory', 'previousTeam'])->toHaveCount(3)
+        ->and($response->json('data.0.attributes.payload.team'))->not->toHaveKeys(['points', 'troops', 'discord_section_id'])
+        ->and($response->json('data.0.attributes.payload.previousTeam'))->not->toHaveKeys(['points', 'troops', 'discord_section_id']);
 
     $response
         ->assertJsonPath('data.0.attributes.payload.team.id', (string) $team->id)
@@ -155,7 +157,17 @@ it('exposes only public team and territory attributes on game event payloads', f
         ->assertJsonPath('data.0.attributes.payload.team.icon_url', $team->icon_public_url)
         ->assertJsonPath('data.0.attributes.payload.territory.id', (string) $territory->id)
         ->assertJsonPath('data.0.attributes.payload.territory.name', 'Lumbridge')
-        ->assertJsonPath('data.0.attributes.payload.territory.slug', $territory->slug);
+        ->assertJsonPath('data.0.attributes.payload.territory.slug', $territory->slug)
+        ->assertJsonPath('data.0.attributes.payload.previousTeam.id', (string) $previousTeam->id)
+        ->assertJsonPath('data.0.attributes.payload.previousTeam.name', 'Red Team');
+});
+
+it('returns a null previous team for first captures', function () {
+    GameEvent::factory()->territoryCaptured(Team::factory()->create(), Territory::factory()->create())->create();
+
+    $this->getJson('/api/game-events')
+        ->assertOk()
+        ->assertJsonPath('data.0.attributes.payload.previousTeam', null);
 });
 
 it('includes related resources when requested', function () {

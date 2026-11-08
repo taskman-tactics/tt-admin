@@ -10,7 +10,7 @@ use Illuminate\Http\Resources\JsonApi\JsonApiResource;
 
 class GameEventResource extends JsonApiResource {
     /**
-     * Only the team and territory snapshots are public, reduced to the same
+     * Only the team, territory and previous team snapshots are public, reduced to the same
      * attributes their own public resources expose.
      *
      * @return array<string, mixed>
@@ -21,6 +21,7 @@ class GameEventResource extends JsonApiResource {
             'payload' => [
                 'team' => $this->publicSnapshot(Team::class, TeamResource::class, 'team', $request),
                 'territory' => $this->publicSnapshot(Territory::class, TerritoryResource::class, 'territory', $request),
+                'previousTeam' => $this->publicSnapshot(Team::class, TeamResource::class, 'previousTeam', $request),
             ],
             'created_at' => $this->resource->created_at,
         ];

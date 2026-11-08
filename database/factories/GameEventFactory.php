@@ -34,7 +34,7 @@ class GameEventFactory extends Factory {
     /**
      * A territory capture with full model snapshots, as persisted by the game bot.
      */
-    public function territoryCaptured(Team $team, Territory $territory): static {
+    public function territoryCaptured(Team $team, Territory $territory, ?Team $previousTeam = null): static {
         return $this->state(fn (): array => [
             'event' => GameEvent::TERRITORY_CAPTURED,
             'payload' => [
@@ -42,7 +42,7 @@ class GameEventFactory extends Factory {
                 'team' => $team->toArray(),
                 'defenceBefore' => 5,
                 'pointsAwarded' => 25,
-                'previousTeam' => null,
+                'previousTeam' => $previousTeam?->toArray(),
             ],
         ]);
     }
